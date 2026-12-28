@@ -11,7 +11,7 @@ Bé chọn tranh, chọn màu, chạm để tô từng mảng, hoặc dùng cọ
 - **Tẩy màu** bằng cọ tẩy cỡ điều chỉnh được: tẩy sạch màu về nền trắng, vẫn giữ nét gốc; có hoàn tác.
 - **Bảng 16 màu** tươi sáng, thân thiện với trẻ nhỏ.
 - **Mẫu màu lớn** hiển thị ngay trong góc ảnh cần tô (bấm vào để xem toàn màn hình).
-- **Bảng màu + công cụ gọn ở cột bên trái**, nhường gần như toàn bộ diện tích cho tranh tô.
+- **Thanh công cụ (Tô, Cọ, Tẩy, Lùi, Lại, Lưu + cỡ cọ/tẩy) đặt ngay trên tiêu đề**, không cần cuộn màn hình; cột bên trái chỉ còn bảng màu gọn.
 - **Hoàn tác**, **Tô lại**, **Lưu tranh** (tải ảnh PNG về máy).
 - **Đánh dấu ⭐** các tranh bé đã tô xong, lưu tiến độ trong trình duyệt.
 - **Âm thanh vui** khi tô màu / lưu tranh (có nút bật/tắt).
@@ -71,7 +71,7 @@ Script đọc `D:\APP Tranh to mau\tools\manifest.json` rồi tạo lại `asset
 node tests/e2e.mjs
 ```
 
-Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 30 mục: dữ liệu 202 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, tẩy màu + hoàn tác, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
+Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 31 mục: dữ liệu 202 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, tẩy màu + hoàn tác, thanh công cụ nằm trên tiêu đề không cuộn, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
 
 ## Xuất bản
 

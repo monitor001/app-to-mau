@@ -20,6 +20,18 @@
           <small>Bé vui tô màu</small>
         </span>
       </button>
+      <div id="toolBar" class="tool-bar" role="toolbar" aria-label="Công cụ tô màu" hidden>
+        <button id="btnFill" class="tool-btn active" type="button" aria-pressed="true" title="Tô màu theo mảng">🪣<span>Tô</span></button>
+        <button id="btnBrush" class="tool-btn" type="button" aria-pressed="false" title="Cọ vẽ tự do">🖌️<span>Cọ</span></button>
+        <button id="btnErase" class="tool-btn" type="button" aria-pressed="false" title="Tẩy màu vừa tô">🧽<span>Tẩy</span></button>
+        <button id="btnUndo" class="tool-btn" type="button" title="Hoàn tác">↩️<span>Lùi</span></button>
+        <button id="btnReset" class="tool-btn" type="button" title="Tô lại từ đầu">🔄<span>Lại</span></button>
+        <button id="btnSave" class="tool-btn primary" type="button" title="Lưu tranh">💾<span>Lưu</span></button>
+        <label class="tool-size" id="brushSizeWrap" hidden>
+          <span>Cỡ</span>
+          <input id="brushSize" type="range" min="4" max="48" value="18">
+        </label>
+      </div>
       <div class="top-actions">
         <span id="progressPill" class="pill" title="Số tranh bé đã tô xong">⭐ <span id="doneCount">0</span>/<span id="totalCount">0</span></span>
         <button id="btnPrint" class="icon-btn" type="button" aria-label="In tranh" title="In tranh (Ctrl+P)">🖨️</button>
@@ -49,26 +61,13 @@
         </div>
 
         <div class="workspace">
-          <aside class="left-rail" aria-label="Bảng màu và công cụ">
+          <aside class="left-rail" aria-label="Bảng màu">
             <div class="rail-title">🎨 Màu</div>
             <div id="palette" class="palette" role="group" aria-label="Bảng màu"></div>
             <div class="current-color">
               <span id="currentColorDot" class="color-dot"></span>
               <span id="currentColorName">Đỏ</span>
             </div>
-            <div class="rail-divider"></div>
-            <div class="rail-tools">
-              <button id="btnFill" class="rail-btn active" type="button" aria-pressed="true" title="Tô màu theo mảng">🪣<span>Tô</span></button>
-              <button id="btnBrush" class="rail-btn" type="button" aria-pressed="false" title="Cọ vẽ tự do">🖌️<span>Cọ</span></button>
-              <button id="btnErase" class="rail-btn" type="button" aria-pressed="false" title="Tẩy màu vừa tô">🧽<span>Tẩy</span></button>
-              <button id="btnUndo" class="rail-btn" type="button" title="Hoàn tác">↩️<span>Lùi</span></button>
-              <button id="btnReset" class="rail-btn" type="button" title="Tô lại từ đầu">🔄<span>Lại</span></button>
-              <button id="btnSave" class="rail-btn primary" type="button" title="Lưu tranh">💾<span>Lưu</span></button>
-            </div>
-            <label class="brush-size" id="brushSizeWrap" hidden>
-              <span>Cỡ cọ</span>
-              <input id="brushSize" type="range" min="4" max="48" value="18">
-            </label>
           </aside>
 
           <div class="play-area" id="playArea">

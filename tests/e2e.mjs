@@ -531,6 +531,31 @@ async function main() {
       return 'erase paints white + undo OK';
     });
 
+    await test('tools-in-topbar-no-scroll', async () => {
+      const r = await evalJS(`(() => {
+        const tb = document.getElementById('toolBar');
+        const rail = document.querySelector('.left-rail');
+        const fill = document.getElementById('btnFill');
+        const save = document.getElementById('btnSave');
+        const rect = fill.getBoundingClientRect();
+        const tr = tb.getBoundingClientRect();
+        return {
+          visible: !tb.hidden,
+          inTopbar: tb.closest('.topbar') !== null,
+          fillY: Math.round(rect.top),
+          toolbarY: Math.round(tr.top),
+          railHasTools: rail.querySelector('#btnFill') !== null,
+          railOverflow: rail.scrollHeight > rail.clientHeight + 1,
+        };
+      })()`);
+      if (!r.visible) throw new Error('toolbar hidden');
+      if (!r.inTopbar) throw new Error('toolbar not in topbar');
+      if (r.railHasTools) throw new Error('tools still in left rail');
+      if (r.railOverflow) throw new Error('left rail still overflows');
+      if (r.fillY < r.toolbarY) throw new Error('tool button outside toolbar');
+      return `toolbar in topbar, rail overflow=${r.railOverflow}`;
+    });
+
     await test('reference-modal', async () => {
       const r = await evalJS(`(() => {
         document.getElementById('refOverlay').click();

@@ -72,6 +72,57 @@ button { font-family: inherit; }
 .brand-text small { font-size: 12px; color: var(--muted); }
 
 .top-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- toolbar trong tiêu đề ---------- */
+.tool-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tool-bar[hidden] { display: none; }
+.tool-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  flex: 0 0 auto;
+  min-width: 46px;
+  border: 2px solid #ffe0b2;
+  background: #fff;
+  border-radius: 13px;
+  padding: 5px 7px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #6b4a2a;
+  font-weight: 800;
+  box-shadow: 0 2px 0 #ffe0b2;
+}
+.tool-btn span { font-size: 10px; }
+.tool-btn:hover { background: #fff3e0; }
+.tool-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #ffe0b2; }
+.tool-btn.active { background: var(--yellow); border-color: #e0b400; color: #5a4300; box-shadow: 0 2px 0 #e0b400; }
+.tool-btn.primary { background: var(--green); border-color: #4caf50; color: #1b4d1b; box-shadow: 0 2px 0 #4caf50; }
+.tool-size {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  background: #fff;
+  border: 2px solid #ffe0b2;
+  border-radius: 11px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b4a2a;
+  white-space: nowrap;
+}
+.tool-size[hidden] { display: none; }
+.tool-size input { width: 66px; accent-color: var(--accent); }
 .pill {
   display: inline-flex;
   align-items: center;
@@ -289,47 +340,6 @@ button { font-family: inherit; }
   display: inline-block;
 }
 .rail-divider { width: 100%; height: 2px; background: #ffe0b2; border-radius: 2px; margin: 2px 0; }
-.rail-tools { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-.rail-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  width: 100%;
-  border: 2px solid #ffe0b2;
-  background: #fff;
-  border-radius: 14px;
-  padding: 8px 4px;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  color: #6b4a2a;
-  font-weight: 800;
-  box-shadow: 0 2px 0 #ffe0b2;
-}
-.rail-btn span { font-size: 11px; }
-.rail-btn:hover { background: #fff3e0; }
-.rail-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #ffe0b2; }
-.rail-btn.active { background: var(--yellow); border-color: #e0b400; color: #5a4300; box-shadow: 0 2px 0 #e0b400; }
-.rail-btn.primary { background: var(--green); border-color: #4caf50; color: #1b4d1b; box-shadow: 0 2px 0 #4caf50; }
-.brush-size {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  width: 100%;
-  background: #fff;
-  border: 2px solid #ffe0b2;
-  border-radius: 12px;
-  padding: 4px 2px;
-  font-size: 10px;
-  font-weight: 700;
-  color: #6b4a2a;
-}
-.brush-size[hidden] { display: none; }
-.brush-size input { width: 100%; accent-color: var(--accent); }
-
 .play-area {
   flex: 1;
   min-width: 0;
@@ -603,8 +613,10 @@ button { font-family: inherit; }
   .color-view { height: calc(100vh - 90px); height: calc(100dvh - 90px); }
   .left-rail { flex: 0 0 72px; padding: 6px 4px; gap: 4px; }
   .palette { gap: 4px; }
-  .rail-btn { font-size: 16px; padding: 4px 2px; }
-  .rail-btn span { font-size: 9px; }
+  .tool-bar { gap: 4px; }
+  .tool-btn { min-width: 38px; padding: 4px 5px; font-size: 15px; border-radius: 10px; }
+  .tool-btn span { font-size: 8px; }
+  .tool-size input { width: 48px; }
   .current-color { font-size: 10px; }
   .color-dot { width: 20px; height: 20px; }
   .play-area { flex-direction: column; }
@@ -632,6 +644,12 @@ button { font-family: inherit; }
   .brand-icon { font-size: 28px; }
   .pill { padding: 5px 8px; font-size: 13px; }
   .icon-btn { width: 40px; height: 40px; font-size: 18px; }
+  .topbar { flex-wrap: wrap; }
+  .tool-bar { order: 3; flex-basis: 100%; justify-content: flex-start; overflow-x: auto; padding: 4px 2px 2px; }
+  .tool-btn { min-width: 42px; padding: 4px 6px; font-size: 16px; }
+  .tool-btn span { font-size: 8px; }
+  .tool-size { padding: 4px 6px; }
+  .tool-size input { width: 52px; }
   .hero h1 { font-size: 22px; }
   .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
   .page-card { padding: 8px; border-radius: 16px; }
@@ -641,8 +659,6 @@ button { font-family: inherit; }
   .left-rail { flex: 0 0 62px; padding: 5px 3px; gap: 3px; }
   .rail-title { font-size: 10px; }
   .palette { gap: 3px; }
-  .rail-btn { font-size: 15px; padding: 4px 1px; border-radius: 11px; }
-  .rail-btn span { font-size: 8px; }
   .current-color { font-size: 9px; }
   .color-dot { width: 18px; height: 18px; }
   .sample-panel { padding: 6px 8px; gap: 8px; }

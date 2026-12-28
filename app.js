@@ -69,6 +69,7 @@
   const btnFill = $('btnFill');
   const btnBrush = $('btnBrush');
   const btnErase = $('btnErase');
+  const toolBar = $('toolBar');
   const brushSizeWrap = $('brushSizeWrap');
   const brushSize = $('brushSize');
   const btnPrev = $('btnPrev');
@@ -243,6 +244,7 @@
     hideEraseCursor();
     galleryView.hidden = true;
     colorView.hidden = false;
+    toolBar.hidden = false;
     pageTitle.textContent = page.title;
     refImg.src = page.color;
     refModalImg.src = page.color;
@@ -306,6 +308,7 @@
   function showGallery() {
     colorView.hidden = true;
     galleryView.hidden = false;
+    toolBar.hidden = true;
     state.current = null;
     state.bwImg = null;
     state.undo = [];
