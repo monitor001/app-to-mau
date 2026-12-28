@@ -578,6 +578,29 @@ async function main() {
       return 'Ctrl+P OK';
     });
 
+    await test('print-landscape', async () => {
+      const r = await evalJS(`(async () => {
+        window.__printed = 0;
+        window.print = () => { window.__printed += 1; };
+        document.getElementById('btnPrint').click();
+        document.getElementById('btnOrientLandscape').click();
+        const active = document.getElementById('btnOrientLandscape').classList.contains('active');
+        document.getElementById('btnPrintColor').click();
+        for (let i = 0; i < 50 && window.__printed === 0; i++) await new Promise((r) => setTimeout(r, 100));
+        return {
+          active,
+          printed: window.__printed,
+          landscape: document.getElementById('printArea').classList.contains('landscape'),
+          pageStyle: document.getElementById('printPageStyle').textContent,
+        };
+      })()`);
+      if (!r.active) throw new Error('landscape button not active');
+      if (r.printed < 1) throw new Error('window.print not called');
+      if (!r.landscape) throw new Error('print area not landscape');
+      if (!r.pageStyle.includes('landscape')) throw new Error('page style not landscape: ' + r.pageStyle);
+      return 'landscape print OK';
+    });
+
     await test('prev-next-navigation', async () => {
       const r = await evalJS(`(async () => {
         const t1 = document.getElementById('pageTitle').textContent;

@@ -8,6 +8,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <style id="printPageStyle">@page { size: A4 portrait; margin: 12mm; }</style>
 </head>
 <body>
   <div class="app-shell">
@@ -128,7 +129,11 @@
     <div class="modal-card print-modal-card" role="dialog" aria-modal="true" aria-label="In tranh">
       <button class="modal-close" type="button" data-close="printModal" aria-label="Đóng">✕</button>
       <h3>🖨️ In tranh</h3>
-      <p class="print-modal-note">Chọn kiểu in. Hộp thoại in của trình duyệt sẽ hiện ra — chọn máy in thật của bạn.</p>
+      <p class="print-modal-note">Chọn khổ giấy và kiểu in. Hộp thoại in của trình duyệt sẽ hiện ra — chọn máy in thật của bạn.</p>
+      <div class="print-orientation" role="group" aria-label="Khổ giấy in">
+        <button id="btnOrientPortrait" class="orient-btn active" type="button" aria-pressed="true">📄 Dọc (A4)</button>
+        <button id="btnOrientLandscape" class="orient-btn" type="button" aria-pressed="false">📄 Ngang (A4)</button>
+      </div>
       <div class="print-options">
         <button id="btnPrintColor" class="btn primary" type="button">🖨️ In tranh đã tô</button>
         <button id="btnPrintBw" class="btn" type="button">📄 In tranh trắng</button>
@@ -137,12 +142,10 @@
   </div>
 
   <div id="printArea" class="print-area" aria-hidden="true">
-    <div class="print-header">
-      <h1 id="printTitle"></h1>
-      <div class="print-sample">
-        <img id="printSample" alt="Mẫu màu">
-        <span>Mẫu màu</span>
-      </div>
+    <h1 id="printTitle" class="print-title"></h1>
+    <div class="print-sample">
+      <img id="printSample" alt="Mẫu màu">
+      <span>Mẫu màu</span>
     </div>
     <img id="printMain" class="print-main" alt="Tranh tô màu">
     <p class="print-footer">APP Tô màu — Bé vui tô màu</p>

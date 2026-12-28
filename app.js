@@ -53,6 +53,10 @@
   const printTitle = $('printTitle');
   const printMain = $('printMain');
   const printSample = $('printSample');
+  const printArea = $('printArea');
+  const printPageStyle = $('printPageStyle');
+  const btnOrientPortrait = $('btnOrientPortrait');
+  const btnOrientLandscape = $('btnOrientLandscape');
   const paletteEl = $('palette');
   const currentColorDot = $('currentColorDot');
   const currentColorName = $('currentColorName');
@@ -82,6 +86,7 @@
     done: new Set(),
     sound: true,
     selftest: false,
+    printOrientation: 'portrait',
   };
 
   let drawing = false;
@@ -634,8 +639,24 @@
     });
   }
 
-  async function printCurrent(mode) {
+  function applyPrintOrientation(orientation) {
+    const landscape = orientation === 'landscape';
+    printArea.classList.toggle('landscape', landscape);
+    printPageStyle.textContent = '@page { size: A4 ' + (landscape ? 'landscape' : 'portrait') + '; margin: 12mm; }';
+  }
+
+  function setPrintOrientation(orientation) {
+    state.printOrientation = orientation === 'landscape' ? 'landscape' : 'portrait';
+    applyPrintOrientation(state.printOrientation);
+    btnOrientPortrait.classList.toggle('active', state.printOrientation === 'portrait');
+    btnOrientLandscape.classList.toggle('active', state.printOrientation === 'landscape');
+    btnOrientPortrait.setAttribute('aria-pressed', state.printOrientation === 'portrait' ? 'true' : 'false');
+    btnOrientLandscape.setAttribute('aria-pressed', state.printOrientation === 'landscape' ? 'true' : 'false');
+  }
+
+  async function printCurrent(mode, orientation) {
     if (!state.current) return;
+    applyPrintOrientation(orientation || state.printOrientation);
     const page = state.current;
     printTitle.textContent = page.title;
     printSample.src = page.color;
@@ -700,8 +721,10 @@
     $('btnReset').addEventListener('click', resetCanvas);
     $('btnSave').addEventListener('click', saveCanvas);
     $('btnPrint').addEventListener('click', openPrintModal);
-    $('btnPrintColor').addEventListener('click', () => { closeModal(); printCurrent('color'); });
-    $('btnPrintBw').addEventListener('click', () => { closeModal(); printCurrent('bw'); });
+    $('btnPrintColor').addEventListener('click', () => { closeModal(); printCurrent('color', state.printOrientation); });
+    $('btnPrintBw').addEventListener('click', () => { closeModal(); printCurrent('bw', state.printOrientation); });
+    btnOrientPortrait.addEventListener('click', () => setPrintOrientation('portrait'));
+    btnOrientLandscape.addEventListener('click', () => setPrintOrientation('landscape'));
     $('refOverlay').addEventListener('click', openRefModal);
     window.addEventListener('resize', () => { hideBrushCursor(); hideFillCursor(); fitCanvas(); });
     window.addEventListener('orientationchange', () => setTimeout(() => { hideBrushCursor(); hideFillCursor(); fitCanvas(); }, 200));
@@ -720,7 +743,7 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
         e.preventDefault();
         if (state.current) {
-          printCurrent('color');
+          printCurrent('color', state.printOrientation);
         } else {
           showToast('Hãy mở một tranh rồi bấm Ctrl+P để in nhé!');
         }
@@ -728,6 +751,7 @@
     });
     window.addEventListener('beforeprint', () => {
       if (!state.current) return;
+      applyPrintOrientation(state.printOrientation);
       printTitle.textContent = state.current.title;
       printSample.src = state.current.color;
       printMain.src = composeCanvas().toDataURL('image/png');
@@ -796,6 +820,8 @@
 
     const params = new URLSearchParams(location.search);
     state.selftest = params.get('selftest') === 'fill';
+    const printParam = params.get('print');
+    setPrintOrientation(printParam === 'landscape' ? 'landscape' : 'portrait');
     if (params.get('debug') === '1') {
       setTimeout(() => {
         document.title = 'W=' + window.innerWidth + ' SW=' + document.documentElement.scrollWidth + ' BW=' + document.body.scrollWidth;

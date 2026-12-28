@@ -512,18 +512,48 @@ button { font-family: inherit; }
 
 /* ---------- print ---------- */
 .print-area { display: none; }
+.print-orientation { display: flex; gap: 8px; }
+.orient-btn {
+  flex: 1;
+  border: 2px solid #ffe0b2;
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #6b4a2a;
+  cursor: pointer;
+}
+.orient-btn.active {
+  background: var(--yellow);
+  border-color: #e0b400;
+  color: #5a4300;
+  box-shadow: 0 2px 0 #e0b400;
+}
 @media print {
-  @page { size: A4 portrait; margin: 12mm; }
   html, body { background: #fff !important; }
   .app-shell, .modal, .toast { display: none !important; }
-  .print-area { display: block !important; }
-  .print-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8mm; margin-bottom: 6mm; }
-  .print-header h1 { margin: 0; font-size: 20pt; color: #222; flex: 1; }
-  .print-sample { width: 38mm; flex: 0 0 auto; text-align: center; }
+  .print-area {
+    display: grid !important;
+    grid-template-columns: 1fr 38mm;
+    grid-template-rows: auto 1fr auto;
+    gap: 4mm 6mm;
+    align-items: start;
+  }
+  .print-title { grid-column: 1; grid-row: 1; margin: 0; font-size: 20pt; color: #222; }
+  .print-sample { grid-column: 2; grid-row: 1; width: 38mm; text-align: center; }
   .print-sample img { width: 100%; border: 1px solid #999; border-radius: 2mm; display: block; }
   .print-sample span { display: block; font-size: 9pt; color: #555; margin-top: 1mm; }
-  .print-main { display: block; max-width: 100%; max-height: 210mm; margin: 0 auto; object-fit: contain; }
-  .print-footer { text-align: center; font-size: 9pt; color: #666; margin-top: 4mm; }
+  .print-main { grid-column: 1 / -1; grid-row: 2; display: block; max-width: 100%; max-height: 210mm; margin: 0 auto; object-fit: contain; }
+  .print-footer { grid-column: 1 / -1; grid-row: 3; text-align: center; font-size: 9pt; color: #666; margin: 0; }
+  .print-area.landscape {
+    grid-template-columns: 1fr 60mm;
+    grid-template-rows: auto 1fr auto;
+  }
+  .print-area.landscape .print-title { grid-column: 1; grid-row: 1; }
+  .print-area.landscape .print-sample { grid-column: 2; grid-row: 1 / span 2; width: 60mm; align-self: start; }
+  .print-area.landscape .print-main { grid-column: 1; grid-row: 2; max-height: 160mm; }
+  .print-area.landscape .print-footer { grid-column: 1 / -1; grid-row: 3; }
 }
 
 /* ---------- toast ---------- */
