@@ -41,6 +41,9 @@
   const brushCircle = $('brushCircle');
   const fillCursor = $('fillCursor');
   const fillBucket = $('fillBucket');
+  const eraseCursor = $('eraseCursor');
+  const eraseIcon = $('eraseIcon');
+  const eraseCircle = $('eraseCircle');
   const canvasWrap = $('canvasWrap');
   const canvasArea = $('canvasArea');
   const playArea = $('playArea');
@@ -65,6 +68,7 @@
   const btnSound = $('btnSound');
   const btnFill = $('btnFill');
   const btnBrush = $('btnBrush');
+  const btnErase = $('btnErase');
   const brushSizeWrap = $('brushSizeWrap');
   const brushSize = $('brushSize');
   const btnPrev = $('btnPrev');
@@ -82,6 +86,7 @@
     tool: 'fill',
     color: PALETTE[0].hex,
     brushSize: 18,
+    eraseSize: 28,
     undo: [],
     done: new Set(),
     sound: true,
@@ -235,6 +240,7 @@
     drawing = false;
     hideBrushCursor();
     hideFillCursor();
+    hideEraseCursor();
     galleryView.hidden = true;
     colorView.hidden = false;
     pageTitle.textContent = page.title;
@@ -305,6 +311,7 @@
     state.undo = [];
     hideBrushCursor();
     hideFillCursor();
+    hideEraseCursor();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -387,9 +394,46 @@
     if (state.tool === 'fill') state.pointer = null;
   }
 
+  function updateEraseCursorAt(x, y) {
+    if (!state.bwImg) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const scale = rect.width / canvas.width;
+    const d = Math.max(4, state.eraseSize * scale);
+    const size = Math.max(48, Math.min(84, rect.width * 0.1));
+    eraseCircle.style.width = d + 'px';
+    eraseCircle.style.height = d + 'px';
+    eraseCircle.style.left = (x - d / 2) + 'px';
+    eraseCircle.style.top = (y - d / 2) + 'px';
+    eraseIcon.style.width = size + 'px';
+    eraseIcon.style.height = size + 'px';
+    eraseIcon.style.left = (x - size / 2) + 'px';
+    eraseIcon.style.top = (y - size / 2) + 'px';
+    eraseCursor.hidden = false;
+  }
+
+  function updateEraseCursor(ev) {
+    if (state.tool !== 'erase' || !state.bwImg) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const y = ev.clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      hideEraseCursor();
+      return;
+    }
+    state.pointer = { x, y };
+    updateEraseCursorAt(x, y);
+  }
+
+  function hideEraseCursor() {
+    eraseCursor.hidden = true;
+    if (state.tool === 'erase') state.pointer = null;
+  }
+
   function updateActiveCursor(ev) {
     if (state.tool === 'brush') updateBrushCursor(ev);
     else if (state.tool === 'fill') updateFillCursor(ev);
+    else if (state.tool === 'erase') updateEraseCursor(ev);
   }
 
   function pushUndo() {
@@ -521,16 +565,49 @@
     try { canvas.releasePointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
   }
 
+  function eraseStroke(ev, start) {
+    if (start) pushUndo();
+    const p = canvasPoint(ev);
+    const size = state.eraseSize;
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#fff';
+    if (start) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, size / 2, 0, Math.PI * 2);
+      ctx.fill();
+      lastX = p.x;
+      lastY = p.y;
+      drawing = true;
+    } else {
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = size;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      lastX = p.x;
+      lastY = p.y;
+    }
+    ctx.restore();
+  }
+
   function setTool(tool) {
     state.tool = tool;
     btnFill.classList.toggle('active', tool === 'fill');
     btnBrush.classList.toggle('active', tool === 'brush');
+    btnErase.classList.toggle('active', tool === 'erase');
     btnFill.setAttribute('aria-pressed', tool === 'fill' ? 'true' : 'false');
     btnBrush.setAttribute('aria-pressed', tool === 'brush' ? 'true' : 'false');
-    brushSizeWrap.hidden = tool !== 'brush';
-    canvas.classList.toggle('brush-mode', tool === 'brush');
+    btnErase.setAttribute('aria-pressed', tool === 'erase' ? 'true' : 'false');
+    brushSizeWrap.hidden = tool !== 'brush' && tool !== 'erase';
+    brushSize.value = tool === 'erase' ? String(state.eraseSize) : String(state.brushSize);
+    canvas.classList.toggle('brush-mode', tool === 'brush' || tool === 'erase');
     hideBrushCursor();
     hideFillCursor();
+    hideEraseCursor();
   }
 
   function renderPalette() {
@@ -713,9 +790,16 @@
     btnNext.addEventListener('click', goNext);
     btnFill.addEventListener('click', () => setTool('fill'));
     btnBrush.addEventListener('click', () => setTool('brush'));
+    btnErase.addEventListener('click', () => setTool('erase'));
     brushSize.addEventListener('input', (e) => {
-      state.brushSize = Number(e.target.value);
-      if (state.tool === 'brush' && state.pointer) updateBrushCursorAt(state.pointer.x, state.pointer.y);
+      const value = Number(e.target.value);
+      if (state.tool === 'erase') {
+        state.eraseSize = value;
+        if (state.pointer) updateEraseCursorAt(state.pointer.x, state.pointer.y);
+      } else {
+        state.brushSize = value;
+        if (state.tool === 'brush' && state.pointer) updateBrushCursorAt(state.pointer.x, state.pointer.y);
+      }
     });
     $('btnUndo').addEventListener('click', undo);
     $('btnReset').addEventListener('click', resetCanvas);
@@ -726,8 +810,8 @@
     btnOrientPortrait.addEventListener('click', () => setPrintOrientation('portrait'));
     btnOrientLandscape.addEventListener('click', () => setPrintOrientation('landscape'));
     $('refOverlay').addEventListener('click', openRefModal);
-    window.addEventListener('resize', () => { hideBrushCursor(); hideFillCursor(); fitCanvas(); });
-    window.addEventListener('orientationchange', () => setTimeout(() => { hideBrushCursor(); hideFillCursor(); fitCanvas(); }, 200));
+    window.addEventListener('resize', () => { hideBrushCursor(); hideFillCursor(); hideEraseCursor(); fitCanvas(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { hideBrushCursor(); hideFillCursor(); hideEraseCursor(); fitCanvas(); }, 200));
     btnSound.addEventListener('click', () => {
       state.sound = !state.sound;
       try { localStorage.setItem(STORAGE_SOUND, state.sound ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -770,6 +854,10 @@
         } else if (pushed) {
           state.undo.pop();
         }
+      } else if (state.tool === 'erase') {
+        eraseStroke(ev, true);
+        try { canvas.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
+        playTone(300, 0.05);
       } else {
         startStroke(ev);
       }
@@ -777,18 +865,21 @@
     canvas.addEventListener('pointermove', (ev) => {
       updateActiveCursor(ev);
       if (state.tool === 'brush') moveStroke(ev);
+      else if (state.tool === 'erase' && drawing) eraseStroke(ev, false);
     });
     canvas.addEventListener('pointerup', (ev) => {
       endStroke(ev);
       if (ev.pointerType === 'touch') {
         hideBrushCursor();
         hideFillCursor();
+        hideEraseCursor();
       }
     });
     canvas.addEventListener('pointercancel', (ev) => {
       endStroke(ev);
       hideBrushCursor();
       hideFillCursor();
+      hideEraseCursor();
     });
     canvas.addEventListener('pointerenter', (ev) => {
       updateActiveCursor(ev);
@@ -796,6 +887,7 @@
     canvas.addEventListener('pointerleave', () => {
       hideBrushCursor();
       hideFillCursor();
+      hideEraseCursor();
     });
   }
 

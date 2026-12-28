@@ -407,6 +407,27 @@ button { font-family: inherit; }
   z-index: 4;
   pointer-events: none;
 }
+.erase-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.erase-icon {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+}
+.erase-circle {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #222, 0 0 0 4px rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.18);
+  box-sizing: border-box;
+}
 .fill-bucket {
   position: absolute;
   pointer-events: none;

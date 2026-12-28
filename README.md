@@ -8,6 +8,7 @@ Bé chọn tranh, chọn màu, chạm để tô từng mảng, hoặc dùng cọ
 - **202 tranh** thuộc **20 chủ đề** (178 tranh AI FLUX + 24 tranh Openclipart có bản màu gốc). Có thêm chủ đề **Chữ cái và chữ số**.
 - **Tô màu bằng cách chạm** (flood fill): chạm vào một mảng trắng là cả mảng được tô màu đã chọn.
 - **Cọ vẽ tự do** với cỡ cọ điều chỉnh được.
+- **Tẩy màu** bằng cọ tẩy cỡ điều chỉnh được: tẩy sạch màu về nền trắng, vẫn giữ nét gốc; có hoàn tác.
 - **Bảng 16 màu** tươi sáng, thân thiện với trẻ nhỏ.
 - **Mẫu màu lớn** hiển thị ngay trong góc ảnh cần tô (bấm vào để xem toàn màn hình).
 - **Bảng màu + công cụ gọn ở cột bên trái**, nhường gần như toàn bộ diện tích cho tranh tô.
@@ -70,7 +71,7 @@ Script đọc `D:\APP Tranh to mau\tools\manifest.json` rồi tạo lại `asset
 node tests/e2e.mjs
 ```
 
-Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 29 mục: dữ liệu 202 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, hoàn tác, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
+Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 30 mục: dữ liệu 202 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, tẩy màu + hoàn tác, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
 
 ## Xuất bản
 

@@ -60,6 +60,7 @@
             <div class="rail-tools">
               <button id="btnFill" class="rail-btn active" type="button" aria-pressed="true" title="Tô màu theo mảng">🪣<span>Tô</span></button>
               <button id="btnBrush" class="rail-btn" type="button" aria-pressed="false" title="Cọ vẽ tự do">🖌️<span>Cọ</span></button>
+              <button id="btnErase" class="rail-btn" type="button" aria-pressed="false" title="Tẩy màu vừa tô">🧽<span>Tẩy</span></button>
               <button id="btnUndo" class="rail-btn" type="button" title="Hoàn tác">↩️<span>Lùi</span></button>
               <button id="btnReset" class="rail-btn" type="button" title="Tô lại từ đầu">🔄<span>Lại</span></button>
               <button id="btnSave" class="rail-btn primary" type="button" title="Lưu tranh">💾<span>Lưu</span></button>
@@ -87,6 +88,14 @@
                     <path d="M38 42 Q44 38 48 44" fill="none" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round"/>
                   </svg>
                   <div id="brushCircle" class="brush-circle"></div>
+                </div>
+                <div id="eraseCursor" class="erase-cursor" hidden aria-hidden="true">
+                  <svg id="eraseIcon" class="erase-icon" viewBox="0 0 64 64">
+                    <polygon points="12,42 32,22 52,42 40,56 16,56" fill="#F5F5F5" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="32" y="22" width="22" height="24" transform="rotate(-45 32 22)" fill="#F5F5F5" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M22 38 L38 38" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div id="eraseCircle" class="erase-circle"></div>
                 </div>
                 <div id="fillCursor" class="fill-cursor" hidden aria-hidden="true">
                   <svg id="fillBucket" class="fill-bucket" viewBox="0 0 64 64">

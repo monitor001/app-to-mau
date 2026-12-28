@@ -498,6 +498,39 @@ async function main() {
       return `bucket ${r.bucketW.toFixed(0)}px, native cursor=${r.cursorStyle}, fill=${r.fillColor}`;
     });
 
+    await test('erase-tool-and-undo', async () => {
+      const r = await evalJS(`(async () => {
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        document.getElementById('btnBrush').click();
+        const cx = Math.floor(w * 0.5), cy = Math.floor(h * 0.5);
+        const rect = c.getBoundingClientRect();
+        const px = rect.left + (cx + 0.5) * rect.width / w;
+        const py = rect.top + (cy + 0.5) * rect.height / h;
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: px, clientY: py, pointerId: 7, bubbles: true, cancelable: true }));
+        c.dispatchEvent(new PointerEvent('pointerup', { clientX: px, clientY: py, pointerId: 7, bubbles: true, cancelable: true }));
+        const painted = Array.from(ctx.getImageData(cx, cy, 1, 1).data);
+        document.getElementById('btnErase').click();
+        const active = document.getElementById('btnErase').classList.contains('active');
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: px, clientY: py, pointerId: 8, bubbles: true, cancelable: true }));
+        c.dispatchEvent(new PointerEvent('pointerup', { clientX: px, clientY: py, pointerId: 8, bubbles: true, cancelable: true }));
+        const erased = Array.from(ctx.getImageData(cx, cy, 1, 1).data);
+        document.getElementById('btnUndo').click();
+        const undone = Array.from(ctx.getImageData(cx, cy, 1, 1).data);
+        return { active, painted, erased, undone };
+      })()`);
+      await screenshot('erase-tool.png');
+      if (!r.active) throw new Error('erase button not active');
+      const painted = JSON.stringify(r.painted) !== JSON.stringify(r.erased);
+      const erased = r.erased[0] > 240 && r.erased[1] > 240 && r.erased[2] > 240;
+      const restored = JSON.stringify(r.painted) === JSON.stringify(r.undone);
+      if (!painted) throw new Error('brush marker not painted ' + JSON.stringify(r.painted));
+      if (!erased) throw new Error('erase failed ' + JSON.stringify(r.erased));
+      if (!restored) throw new Error('erase undo failed ' + JSON.stringify(r.undone));
+      return 'erase paints white + undo OK';
+    });
+
     await test('reference-modal', async () => {
       const r = await evalJS(`(() => {
         document.getElementById('refOverlay').click();
