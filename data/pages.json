@@ -2014,6 +2014,16 @@
    "thumb": "assets/thumbs/ai-chu-z.jpg"
   },
   {
+   "id": "ai-so-0",
+   "title": "Số 0",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-0.png",
+   "color": "assets/color/ai-so-0.jpg",
+   "thumb": "assets/thumbs/ai-so-0.jpg"
+  },
+  {
    "id": "ai-so-1",
    "title": "Số 1",
    "topic": "chu-cai-chu-so",

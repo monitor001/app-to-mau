@@ -5,7 +5,7 @@ Bé chọn tranh, chọn màu, chạm để tô từng mảng, hoặc dùng cọ
 
 ## Tính năng
 
-- **201 tranh** thuộc **20 chủ đề** (177 tranh AI FLUX + 24 tranh Openclipart có bản màu gốc). Có thêm chủ đề **Chữ cái và chữ số**.
+- **202 tranh** thuộc **20 chủ đề** (178 tranh AI FLUX + 24 tranh Openclipart có bản màu gốc). Có thêm chủ đề **Chữ cái và chữ số**.
 - **Tô màu bằng cách chạm** (flood fill): chạm vào một mảng trắng là cả mảng được tô màu đã chọn.
 - **Cọ vẽ tự do** với cỡ cọ điều chỉnh được.
 - **Bảng 16 màu** tươi sáng, thân thiện với trẻ nhỏ.
@@ -42,11 +42,11 @@ APP To mau/
 ├─ styles.css          # giao diện thân thiện trẻ nhỏ
 ├─ app.js              # logic tô màu, cọ vẽ, lưu tranh, tiến độ
 ├─ data/
-│  ├─ pages.js         # danh sách 201 tranh (window.APP_DATA)
+│  ├─ pages.js         # danh sách 202 tranh (window.APP_DATA)
 │  └─ pages.json       # cùng dữ liệu dạng JSON
 ├─ assets/
-│  ├─ bw/              # 201 tranh đen trắng để tô (PNG)
-│  ├─ color/           # 201 tranh mẫu màu (JPG)
+│  ├─ bw/              # 202 tranh đen trắng để tô (PNG)
+│  ├─ color/           # 202 tranh mẫu màu (JPG)
 │  └─ thumbs/          # ảnh thu nhỏ cho thư viện tranh
 ├─ scripts/
 │  └─ build_assets.py  # tạo lại assets từ manifest của APP Tranh to mau
@@ -70,7 +70,7 @@ Script đọc `D:\APP Tranh to mau\tools\manifest.json` rồi tạo lại `asset
 node tests/e2e.mjs
 ```
 
-Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 29 mục: dữ liệu 201 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, hoàn tác, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
+Script dùng Edge headless + Chrome DevTools Protocol để kiểm tra 29 mục: dữ liệu 202 tranh, tải đủ ảnh, lọc chủ đề, mở tranh, tô màu, cọ vẽ (giữ nét gốc), con trỏ cọ/xô, hoàn tác, tô lại, lưu tranh, mẫu màu lớn, in tranh dọc/ngang, Ctrl+P, chuyển trang, lưu tiến độ, âm thanh, trang không vuông, giao diện mobile và lỗi console. Ảnh chụp minh chứng nằm trong `tests/screenshots/`.
 
 ## Xuất bản
 
