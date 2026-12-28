@@ -155,8 +155,8 @@ async function main() {
         const bad = d.pages.filter(p => !p.id || !p.title || !p.topic || !p.bw || !p.color || !p.thumb);
         return { pages: d.pages.length, topics: d.topics.length, bad: bad.length };
       })()`);
-      if (r.pages !== 101) throw new Error('pages=' + r.pages);
-      if (r.topics !== 19) throw new Error('topics=' + r.topics);
+      if (r.pages !== 201) throw new Error('pages=' + r.pages);
+      if (r.topics !== 20) throw new Error('topics=' + r.topics);
       if (r.bad !== 0) throw new Error('bad pages=' + r.bad);
       return `${r.pages} pages, ${r.topics} topics`;
     });
@@ -199,9 +199,9 @@ async function main() {
         chips: document.querySelectorAll('.chip').length,
         total: document.getElementById('totalCount').textContent,
       })`);
-      if (r.cards !== 101) throw new Error('cards=' + r.cards);
-      if (r.chips !== 20) throw new Error('chips=' + r.chips);
-      if (r.total !== '101') throw new Error('total=' + r.total);
+      if (r.cards !== 201) throw new Error('cards=' + r.cards);
+      if (r.chips !== 21) throw new Error('chips=' + r.chips);
+      if (r.total !== '201') throw new Error('total=' + r.total);
       return `${r.cards} cards, ${r.chips} chips`;
     });
 
@@ -215,7 +215,7 @@ async function main() {
         return { filtered, all };
       })()`);
       if (r.filtered !== 8) throw new Error('trai-cay cards=' + r.filtered);
-      if (r.all !== 101) throw new Error('all cards=' + r.all);
+      if (r.all !== 201) throw new Error('all cards=' + r.all);
       return `trai-cay=${r.filtered}, all=${r.all}`;
     });
 

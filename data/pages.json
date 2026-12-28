@@ -95,6 +95,11 @@
    "id": "nhac-cu",
    "name": "Nhạc cụ",
    "order": 19
+  },
+  {
+   "id": "chu-cai-chu-so",
+   "name": "Chữ cái và chữ số",
+   "order": 20
   }
  ],
  "pages": [
@@ -129,6 +134,36 @@
    "thumb": "assets/thumbs/ai-con-tho.jpg"
   },
   {
+   "id": "ai-con-bo",
+   "title": "Con bò",
+   "topic": "dong-vat-nuoi",
+   "topicName": "Động vật nuôi",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-bo.png",
+   "color": "assets/color/ai-con-bo.jpg",
+   "thumb": "assets/thumbs/ai-con-bo.jpg"
+  },
+  {
+   "id": "ai-con-chuot",
+   "title": "Con chuột",
+   "topic": "dong-vat-nuoi",
+   "topicName": "Động vật nuôi",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-chuot.png",
+   "color": "assets/color/ai-con-chuot.jpg",
+   "thumb": "assets/thumbs/ai-con-chuot.jpg"
+  },
+  {
+   "id": "ai-con-de",
+   "title": "Con dê",
+   "topic": "dong-vat-nuoi",
+   "topicName": "Động vật nuôi",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-de.png",
+   "color": "assets/color/ai-con-de.jpg",
+   "thumb": "assets/thumbs/ai-con-de.jpg"
+  },
+  {
    "id": "ai-con-ech",
    "title": "Con ếch",
    "topic": "dong-vat-nuoi",
@@ -139,6 +174,16 @@
    "thumb": "assets/thumbs/ai-con-ech.jpg"
   },
   {
+   "id": "ai-con-ga",
+   "title": "Con gà",
+   "topic": "dong-vat-nuoi",
+   "topicName": "Động vật nuôi",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-ga.png",
+   "color": "assets/color/ai-con-ga.jpg",
+   "thumb": "assets/thumbs/ai-con-ga.jpg"
+  },
+  {
    "id": "ai-con-heo",
    "title": "Con heo",
    "topic": "dong-vat-nuoi",
@@ -147,6 +192,16 @@
    "bw": "assets/bw/ai-con-heo.png",
    "color": "assets/color/ai-con-heo.jpg",
    "thumb": "assets/thumbs/ai-con-heo.jpg"
+  },
+  {
+   "id": "ai-con-ngua",
+   "title": "Con ngựa",
+   "topic": "dong-vat-nuoi",
+   "topicName": "Động vật nuôi",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-ngua.png",
+   "color": "assets/color/ai-con-ngua.jpg",
+   "thumb": "assets/thumbs/ai-con-ngua.jpg"
   },
   {
    "id": "ai-vit",
@@ -199,6 +254,26 @@
    "thumb": "assets/thumbs/ai-con-voi.jpg"
   },
   {
+   "id": "ai-con-cao",
+   "title": "Con cáo",
+   "topic": "dong-vat-rung",
+   "topicName": "Động vật trong rừng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-cao.png",
+   "color": "assets/color/ai-con-cao.jpg",
+   "thumb": "assets/thumbs/ai-con-cao.jpg"
+  },
+  {
+   "id": "ai-con-huou",
+   "title": "Con hươu",
+   "topic": "dong-vat-rung",
+   "topicName": "Động vật trong rừng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-huou.png",
+   "color": "assets/color/ai-con-huou.jpg",
+   "thumb": "assets/thumbs/ai-con-huou.jpg"
+  },
+  {
    "id": "ai-khi",
    "title": "Con khỉ",
    "topic": "dong-vat-rung",
@@ -207,6 +282,16 @@
    "bw": "assets/bw/ai-khi.png",
    "color": "assets/color/ai-khi.jpg",
    "thumb": "assets/thumbs/ai-khi.jpg"
+  },
+  {
+   "id": "ai-con-song",
+   "title": "Con sói",
+   "topic": "dong-vat-rung",
+   "topicName": "Động vật trong rừng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-song.png",
+   "color": "assets/color/ai-con-song.jpg",
+   "thumb": "assets/thumbs/ai-con-song.jpg"
   },
   {
    "id": "ai-huou-cao-co",
@@ -269,6 +354,16 @@
    "thumb": "assets/thumbs/ai-con-chim.jpg"
   },
   {
+   "id": "ai-con-chuon-chuon",
+   "title": "Chuồn chuồn",
+   "topic": "chim-va-con-trung",
+   "topicName": "Chim và côn trùng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-chuon-chuon.png",
+   "color": "assets/color/ai-con-chuon-chuon.jpg",
+   "thumb": "assets/thumbs/ai-con-chuon-chuon.jpg"
+  },
+  {
    "id": "ai-con-buom-buom",
    "title": "Con bướm",
    "topic": "chim-va-con-trung",
@@ -277,6 +372,16 @@
    "bw": "assets/bw/ai-con-buom-buom.png",
    "color": "assets/color/ai-con-buom-buom.jpg",
    "thumb": "assets/thumbs/ai-con-buom-buom.jpg"
+  },
+  {
+   "id": "ai-con-cong",
+   "title": "Con công",
+   "topic": "chim-va-con-trung",
+   "topicName": "Chim và côn trùng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-cong.png",
+   "color": "assets/color/ai-con-cong.jpg",
+   "thumb": "assets/thumbs/ai-con-cong.jpg"
   },
   {
    "id": "ai-con-ong",
@@ -289,6 +394,26 @@
    "thumb": "assets/thumbs/ai-con-ong.jpg"
   },
   {
+   "id": "ai-con-vet",
+   "title": "Con vẹt",
+   "topic": "chim-va-con-trung",
+   "topicName": "Chim và côn trùng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-vet.png",
+   "color": "assets/color/ai-con-vet.jpg",
+   "thumb": "assets/thumbs/ai-con-vet.jpg"
+  },
+  {
+   "id": "ai-con-cu",
+   "title": "Cú mèo",
+   "topic": "chim-va-con-trung",
+   "topicName": "Chim và côn trùng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-cu.png",
+   "color": "assets/color/ai-con-cu.jpg",
+   "thumb": "assets/thumbs/ai-con-cu.jpg"
+  },
+  {
    "id": "ai-con-oc",
    "title": "Ốc sên",
    "topic": "chim-va-con-trung",
@@ -297,6 +422,16 @@
    "bw": "assets/bw/ai-con-oc.png",
    "color": "assets/color/ai-con-oc.jpg",
    "thumb": "assets/thumbs/ai-con-oc.jpg"
+  },
+  {
+   "id": "ai-con-thien-nga",
+   "title": "Thiên nga",
+   "topic": "chim-va-con-trung",
+   "topicName": "Chim và côn trùng",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-thien-nga.png",
+   "color": "assets/color/ai-con-thien-nga.jpg",
+   "thumb": "assets/thumbs/ai-con-thien-nga.jpg"
   },
   {
    "id": "ai-con-bach-tuoc",
@@ -327,6 +462,16 @@
    "bw": "assets/bw/ai-ca-map.png",
    "color": "assets/color/ai-ca-map.jpg",
    "thumb": "assets/thumbs/ai-ca-map.jpg"
+  },
+  {
+   "id": "ai-con-ca-ngua",
+   "title": "Cá ngựa",
+   "topic": "thien-nhien-bien",
+   "topicName": "Biển và đại dương",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-ca-ngua.png",
+   "color": "assets/color/ai-con-ca-ngua.jpg",
+   "thumb": "assets/thumbs/ai-con-ca-ngua.jpg"
   },
   {
    "id": "ai-nhap-lu",
@@ -367,6 +512,46 @@
    "bw": "assets/bw/ai-con-cua.png",
    "color": "assets/color/ai-con-cua.jpg",
    "thumb": "assets/thumbs/ai-con-cua.jpg"
+  },
+  {
+   "id": "ai-con-tom",
+   "title": "Con tôm",
+   "topic": "thien-nhien-bien",
+   "topicName": "Biển và đại dương",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-tom.png",
+   "color": "assets/color/ai-con-tom.jpg",
+   "thumb": "assets/thumbs/ai-con-tom.jpg"
+  },
+  {
+   "id": "ai-con-hai-cau",
+   "title": "Hải cẩu",
+   "topic": "thien-nhien-bien",
+   "topicName": "Biển và đại dương",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-hai-cau.png",
+   "color": "assets/color/ai-con-hai-cau.jpg",
+   "thumb": "assets/thumbs/ai-con-hai-cau.jpg"
+  },
+  {
+   "id": "ai-con-sao-bien",
+   "title": "Sao biển",
+   "topic": "thien-nhien-bien",
+   "topicName": "Biển và đại dương",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-sao-bien.png",
+   "color": "assets/color/ai-con-sao-bien.jpg",
+   "thumb": "assets/thumbs/ai-con-sao-bien.jpg"
+  },
+  {
+   "id": "ai-con-soi-bien",
+   "title": "Sứa biển",
+   "topic": "thien-nhien-bien",
+   "topicName": "Biển và đại dương",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-con-soi-bien.png",
+   "color": "assets/color/ai-con-soi-bien.jpg",
+   "thumb": "assets/thumbs/ai-con-soi-bien.jpg"
   },
   {
    "id": "opc-281202",
@@ -469,6 +654,16 @@
    "thumb": "assets/thumbs/ai-bi-do.jpg"
   },
   {
+   "id": "ai-ca-chua",
+   "title": "Cà chua",
+   "topic": "rau-qua",
+   "topicName": "Rau củ quả",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-ca-chua.png",
+   "color": "assets/color/ai-ca-chua.jpg",
+   "thumb": "assets/thumbs/ai-ca-chua.jpg"
+  },
+  {
    "id": "ai-nam",
    "title": "Cây nấm",
    "topic": "rau-qua",
@@ -487,6 +682,16 @@
    "bw": "assets/bw/ai-cu-ca-rot.png",
    "color": "assets/color/ai-cu-ca-rot.jpg",
    "thumb": "assets/thumbs/ai-cu-ca-rot.jpg"
+  },
+  {
+   "id": "ai-banh-hamburger",
+   "title": "Bánh hamburger",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-banh-hamburger.png",
+   "color": "assets/color/ai-banh-hamburger.jpg",
+   "thumb": "assets/thumbs/ai-banh-hamburger.jpg"
   },
   {
    "id": "ai-banh-cupcake",
@@ -509,6 +714,36 @@
    "thumb": "assets/thumbs/ai-banh-mi.jpg"
   },
   {
+   "id": "ai-banh-pizza",
+   "title": "Bánh pizza",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-banh-pizza.png",
+   "color": "assets/color/ai-banh-pizza.jpg",
+   "thumb": "assets/thumbs/ai-banh-pizza.jpg"
+  },
+  {
+   "id": "ai-banh-quy",
+   "title": "Bánh quy",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-banh-quy.png",
+   "color": "assets/color/ai-banh-quy.jpg",
+   "thumb": "assets/thumbs/ai-banh-quy.jpg"
+  },
+  {
+   "id": "ai-banh-sandwich",
+   "title": "Bánh sandwich",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-banh-sandwich.png",
+   "color": "assets/color/ai-banh-sandwich.jpg",
+   "thumb": "assets/thumbs/ai-banh-sandwich.jpg"
+  },
+  {
    "id": "ai-banh-vong",
    "title": "Bánh vòng",
    "topic": "do-an-banh-keo",
@@ -517,6 +752,16 @@
    "bw": "assets/bw/ai-banh-vong.png",
    "color": "assets/color/ai-banh-vong.jpg",
    "thumb": "assets/thumbs/ai-banh-vong.jpg"
+  },
+  {
+   "id": "ai-sua-hop",
+   "title": "Hộp sữa",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-sua-hop.png",
+   "color": "assets/color/ai-sua-hop.jpg",
+   "thumb": "assets/thumbs/ai-sua-hop.jpg"
   },
   {
    "id": "opc-8328",
@@ -649,6 +894,26 @@
    "thumb": "assets/thumbs/ai-kem-lolly.jpg"
   },
   {
+   "id": "ai-keo-mut",
+   "title": "Kẹo mút",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-keo-mut.png",
+   "color": "assets/color/ai-keo-mut.jpg",
+   "thumb": "assets/thumbs/ai-keo-mut.jpg"
+  },
+  {
+   "id": "ai-nuoc-ep",
+   "title": "Nước ép",
+   "topic": "do-an-banh-keo",
+   "topicName": "Bánh kẹo và đồ ăn",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-nuoc-ep.png",
+   "color": "assets/color/ai-nuoc-ep.jpg",
+   "thumb": "assets/thumbs/ai-nuoc-ep.jpg"
+  },
+  {
    "id": "ai-bong-hoa",
    "title": "Bông hoa",
    "topic": "hoa-va-cay",
@@ -689,6 +954,36 @@
    "thumb": "assets/thumbs/ai-hang-hoa.jpg"
   },
   {
+   "id": "ai-hoa-hong",
+   "title": "Hoa hồng",
+   "topic": "hoa-va-cay",
+   "topicName": "Hoa và cây",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-hoa-hong.png",
+   "color": "assets/color/ai-hoa-hong.jpg",
+   "thumb": "assets/thumbs/ai-hoa-hong.jpg"
+  },
+  {
+   "id": "ai-hoa-huong-duong",
+   "title": "Hoa hướng dương",
+   "topic": "hoa-va-cay",
+   "topicName": "Hoa và cây",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-hoa-huong-duong.png",
+   "color": "assets/color/ai-hoa-huong-duong.jpg",
+   "thumb": "assets/thumbs/ai-hoa-huong-duong.jpg"
+  },
+  {
+   "id": "ai-hoa-sen",
+   "title": "Hoa sen",
+   "topic": "hoa-va-cay",
+   "topicName": "Hoa và cây",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-hoa-sen.png",
+   "color": "assets/color/ai-hoa-sen.jpg",
+   "thumb": "assets/thumbs/ai-hoa-sen.jpg"
+  },
+  {
    "id": "ai-may-bay",
    "title": "Máy bay",
    "topic": "phuong-tien",
@@ -699,6 +994,16 @@
    "thumb": "assets/thumbs/ai-may-bay.jpg"
   },
   {
+   "id": "ai-may-keo",
+   "title": "Máy kéo",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-may-keo.png",
+   "color": "assets/color/ai-may-keo.jpg",
+   "thumb": "assets/thumbs/ai-may-keo.jpg"
+  },
+  {
    "id": "ai-tau-hoa",
    "title": "Tàu hỏa",
    "topic": "phuong-tien",
@@ -707,6 +1012,26 @@
    "bw": "assets/bw/ai-tau-hoa.png",
    "color": "assets/color/ai-tau-hoa.jpg",
    "thumb": "assets/thumbs/ai-tau-hoa.jpg"
+  },
+  {
+   "id": "ai-tau-ngam",
+   "title": "Tàu ngầm",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-tau-ngam.png",
+   "color": "assets/color/ai-tau-ngam.jpg",
+   "thumb": "assets/thumbs/ai-tau-ngam.jpg"
+  },
+  {
+   "id": "ai-tau-thuy",
+   "title": "Tàu thủy",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-tau-thuy.png",
+   "color": "assets/color/ai-tau-thuy.jpg",
+   "thumb": "assets/thumbs/ai-tau-thuy.jpg"
   },
   {
    "id": "ai-ten-lua",
@@ -749,6 +1074,56 @@
    "thumb": "assets/thumbs/ai-truc-thang.jpg"
   },
   {
+   "id": "ai-xe-buyt",
+   "title": "Xe buýt",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-buyt.png",
+   "color": "assets/color/ai-xe-buyt.jpg",
+   "thumb": "assets/thumbs/ai-xe-buyt.jpg"
+  },
+  {
+   "id": "ai-xe-can-cau",
+   "title": "Xe cần cẩu",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-can-cau.png",
+   "color": "assets/color/ai-xe-can-cau.jpg",
+   "thumb": "assets/thumbs/ai-xe-can-cau.jpg"
+  },
+  {
+   "id": "ai-xe-canh-sat",
+   "title": "Xe cảnh sát",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-canh-sat.png",
+   "color": "assets/color/ai-xe-canh-sat.jpg",
+   "thumb": "assets/thumbs/ai-xe-canh-sat.jpg"
+  },
+  {
+   "id": "ai-xe-cuu-hoa",
+   "title": "Xe cứu hỏa",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-cuu-hoa.png",
+   "color": "assets/color/ai-xe-cuu-hoa.jpg",
+   "thumb": "assets/thumbs/ai-xe-cuu-hoa.jpg"
+  },
+  {
+   "id": "ai-xe-cuu-thuong",
+   "title": "Xe cứu thương",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-cuu-thuong.png",
+   "color": "assets/color/ai-xe-cuu-thuong.jpg",
+   "thumb": "assets/thumbs/ai-xe-cuu-thuong.jpg"
+  },
+  {
    "id": "ai-xe-dap",
    "title": "Xe đạp",
    "topic": "phuong-tien",
@@ -757,6 +1132,16 @@
    "bw": "assets/bw/ai-xe-dap.png",
    "color": "assets/color/ai-xe-dap.jpg",
    "thumb": "assets/thumbs/ai-xe-dap.jpg"
+  },
+  {
+   "id": "ai-xe-may",
+   "title": "Xe máy",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-may.png",
+   "color": "assets/color/ai-xe-may.jpg",
+   "thumb": "assets/thumbs/ai-xe-may.jpg"
   },
   {
    "id": "ai-xe-hoi",
@@ -789,6 +1174,46 @@
    "thumb": "assets/thumbs/ai-xe-tai.jpg"
   },
   {
+   "id": "ai-xe-taxi",
+   "title": "Xe taxi",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-taxi.png",
+   "color": "assets/color/ai-xe-taxi.jpg",
+   "thumb": "assets/thumbs/ai-xe-taxi.jpg"
+  },
+  {
+   "id": "ai-xe-truot",
+   "title": "Xe trượt",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-truot.png",
+   "color": "assets/color/ai-xe-truot.jpg",
+   "thumb": "assets/thumbs/ai-xe-truot.jpg"
+  },
+  {
+   "id": "ai-xe-xuc",
+   "title": "Xe xúc",
+   "topic": "phuong-tien",
+   "topicName": "Phương tiện giao thông",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-xe-xuc.png",
+   "color": "assets/color/ai-xe-xuc.jpg",
+   "thumb": "assets/thumbs/ai-xe-xuc.jpg"
+  },
+  {
+   "id": "ai-bong-tuyet",
+   "title": "Bông tuyết",
+   "topic": "thoi-tiet-khong-gian",
+   "topicName": "Thời tiết và vũ trụ",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-bong-tuyet.png",
+   "color": "assets/color/ai-bong-tuyet.jpg",
+   "thumb": "assets/thumbs/ai-bong-tuyet.jpg"
+  },
+  {
    "id": "ai-cau-vong",
    "title": "Cầu vồng",
    "topic": "thoi-tiet-khong-gian",
@@ -819,6 +1244,26 @@
    "thumb": "assets/thumbs/ai-may-mua.jpg"
   },
   {
+   "id": "ai-nui",
+   "title": "Ngọn núi",
+   "topic": "thoi-tiet-khong-gian",
+   "topicName": "Thời tiết và vũ trụ",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-nui.png",
+   "color": "assets/color/ai-nui.jpg",
+   "thumb": "assets/thumbs/ai-nui.jpg"
+  },
+  {
+   "id": "ai-song-bien",
+   "title": "Sóng biển",
+   "topic": "thoi-tiet-khong-gian",
+   "topicName": "Thời tiết và vũ trụ",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-song-bien.png",
+   "color": "assets/color/ai-song-bien.jpg",
+   "thumb": "assets/thumbs/ai-song-bien.jpg"
+  },
+  {
    "id": "ai-trang-sao",
    "title": "Trăng sao",
    "topic": "thoi-tiet-khong-gian",
@@ -827,6 +1272,76 @@
    "bw": "assets/bw/ai-trang-sao.png",
    "color": "assets/color/ai-trang-sao.jpg",
    "thumb": "assets/thumbs/ai-trang-sao.jpg"
+  },
+  {
+   "id": "ai-ban-chai-danh-rang",
+   "title": "Bàn chải đánh răng",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-ban-chai-danh-rang.png",
+   "color": "assets/color/ai-ban-chai-danh-rang.jpg",
+   "thumb": "assets/thumbs/ai-ban-chai-danh-rang.jpg"
+  },
+  {
+   "id": "ai-cai-ao",
+   "title": "Cái áo",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-ao.png",
+   "color": "assets/color/ai-cai-ao.jpg",
+   "thumb": "assets/thumbs/ai-cai-ao.jpg"
+  },
+  {
+   "id": "ai-cai-ban",
+   "title": "Cái bàn",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-ban.png",
+   "color": "assets/color/ai-cai-ban.jpg",
+   "thumb": "assets/thumbs/ai-cai-ban.jpg"
+  },
+  {
+   "id": "ai-cai-coc",
+   "title": "Cái cốc",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-coc.png",
+   "color": "assets/color/ai-cai-coc.jpg",
+   "thumb": "assets/thumbs/ai-cai-coc.jpg"
+  },
+  {
+   "id": "ai-cai-ghe",
+   "title": "Cái ghế",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-ghe.png",
+   "color": "assets/color/ai-cai-ghe.jpg",
+   "thumb": "assets/thumbs/ai-cai-ghe.jpg"
+  },
+  {
+   "id": "ai-cai-giuong",
+   "title": "Cái giường",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-giuong.png",
+   "color": "assets/color/ai-cai-giuong.jpg",
+   "thumb": "assets/thumbs/ai-cai-giuong.jpg"
+  },
+  {
+   "id": "ai-cai-mu",
+   "title": "Cái mũ",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cai-mu.png",
+   "color": "assets/color/ai-cai-mu.jpg",
+   "thumb": "assets/thumbs/ai-cai-mu.jpg"
   },
   {
    "id": "ai-cai-o",
@@ -839,6 +1354,36 @@
    "thumb": "assets/thumbs/ai-cai-o.jpg"
   },
   {
+   "id": "ai-chia-khoa",
+   "title": "Chìa khóa",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chia-khoa.png",
+   "color": "assets/color/ai-chia-khoa.jpg",
+   "thumb": "assets/thumbs/ai-chia-khoa.jpg"
+  },
+  {
+   "id": "ai-den-ban",
+   "title": "Đèn bàn",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-den-ban.png",
+   "color": "assets/color/ai-den-ban.jpg",
+   "thumb": "assets/thumbs/ai-den-ban.jpg"
+  },
+  {
+   "id": "ai-doi-giay",
+   "title": "Đôi giày",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-doi-giay.png",
+   "color": "assets/color/ai-doi-giay.jpg",
+   "thumb": "assets/thumbs/ai-doi-giay.jpg"
+  },
+  {
    "id": "ai-dong-ho",
    "title": "Đồng hồ",
    "topic": "nha-cua-vat-dung",
@@ -849,6 +1394,16 @@
    "thumb": "assets/thumbs/ai-dong-ho.jpg"
   },
   {
+   "id": "ai-dong-ho-deo-tay",
+   "title": "Đồng hồ đeo tay",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-dong-ho-deo-tay.png",
+   "color": "assets/color/ai-dong-ho-deo-tay.jpg",
+   "thumb": "assets/thumbs/ai-dong-ho-deo-tay.jpg"
+  },
+  {
    "id": "ai-nha-hai-cai",
    "title": "Hai ngôi nhà",
    "topic": "nha-cua-vat-dung",
@@ -857,6 +1412,16 @@
    "bw": "assets/bw/ai-nha-hai-cai.png",
    "color": "assets/color/ai-nha-hai-cai.jpg",
    "thumb": "assets/thumbs/ai-nha-hai-cai.jpg"
+  },
+  {
+   "id": "ai-kinh-mat",
+   "title": "Kính mắt",
+   "topic": "nha-cua-vat-dung",
+   "topicName": "Nhà cửa và đồ vật",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-kinh-mat.png",
+   "color": "assets/color/ai-kinh-mat.jpg",
+   "thumb": "assets/thumbs/ai-kinh-mat.jpg"
   },
   {
    "id": "ai-lau-dai",
@@ -959,6 +1524,16 @@
    "thumb": "assets/thumbs/ai-vuong-mien.jpg"
   },
   {
+   "id": "ai-bac-si",
+   "title": "Bác sĩ",
+   "topic": "nguoi-va-nghe-nghiep",
+   "topicName": "Người và nghề nghiệp",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-bac-si.png",
+   "color": "assets/color/ai-bac-si.jpg",
+   "thumb": "assets/thumbs/ai-bac-si.jpg"
+  },
+  {
    "id": "opc-11951",
    "title": "Cậu bé và rùa",
    "topic": "nguoi-va-nghe-nghiep",
@@ -977,6 +1552,16 @@
    "bw": "assets/bw/opc-176292.png",
    "color": "assets/color/opc-176292.jpg",
    "thumb": "assets/thumbs/opc-176292.jpg"
+  },
+  {
+   "id": "ai-linh-cuu-hoa",
+   "title": "Lính cứu hỏa",
+   "topic": "nguoi-va-nghe-nghiep",
+   "topicName": "Người và nghề nghiệp",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-linh-cuu-hoa.png",
+   "color": "assets/color/ai-linh-cuu-hoa.jpg",
+   "thumb": "assets/thumbs/ai-linh-cuu-hoa.jpg"
   },
   {
    "id": "ai-hop-qua",
@@ -1049,6 +1634,36 @@
    "thumb": "assets/thumbs/ai-trai-tim.jpg"
   },
   {
+   "id": "ai-but-chi",
+   "title": "Bút chì",
+   "topic": "phuong-tieu-hoc",
+   "topicName": "Đồ dùng học tập",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-but-chi.png",
+   "color": "assets/color/ai-but-chi.jpg",
+   "thumb": "assets/thumbs/ai-but-chi.jpg"
+  },
+  {
+   "id": "ai-but-mau",
+   "title": "Bút màu",
+   "topic": "phuong-tieu-hoc",
+   "topicName": "Đồ dùng học tập",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-but-mau.png",
+   "color": "assets/color/ai-but-mau.jpg",
+   "thumb": "assets/thumbs/ai-but-mau.jpg"
+  },
+  {
+   "id": "ai-cap-sach",
+   "title": "Cặp sách",
+   "topic": "phuong-tieu-hoc",
+   "topicName": "Đồ dùng học tập",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-cap-sach.png",
+   "color": "assets/color/ai-cap-sach.jpg",
+   "thumb": "assets/thumbs/ai-cap-sach.jpg"
+  },
+  {
    "id": "opc-8520",
    "title": "Chó đeo dây",
    "topic": "phuong-tieu-hoc",
@@ -1067,6 +1682,16 @@
    "bw": "assets/bw/opc-25657.png",
    "color": "assets/color/opc-25657.jpg",
    "thumb": "assets/thumbs/opc-25657.jpg"
+  },
+  {
+   "id": "ai-quyen-sach",
+   "title": "Quyển sách",
+   "topic": "phuong-tieu-hoc",
+   "topicName": "Đồ dùng học tập",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-quyen-sach.png",
+   "color": "assets/color/ai-quyen-sach.jpg",
+   "thumb": "assets/thumbs/ai-quyen-sach.jpg"
   },
   {
    "id": "opc-250876",
@@ -1099,6 +1724,26 @@
    "thumb": "assets/thumbs/opc-170154.jpg"
   },
   {
+   "id": "ai-qua-bong-da",
+   "title": "Quả bóng đá",
+   "topic": "the-thao",
+   "topicName": "Thể thao",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-qua-bong-da.png",
+   "color": "assets/color/ai-qua-bong-da.jpg",
+   "thumb": "assets/thumbs/ai-qua-bong-da.jpg"
+  },
+  {
+   "id": "ai-dan-ghita",
+   "title": "Đàn guitar",
+   "topic": "nhac-cu",
+   "topicName": "Nhạc cụ",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-dan-ghita.png",
+   "color": "assets/color/ai-dan-ghita.jpg",
+   "thumb": "assets/thumbs/ai-dan-ghita.jpg"
+  },
+  {
    "id": "opc-313326",
    "title": "Đàn piano",
    "topic": "nhac-cu",
@@ -1107,6 +1752,366 @@
    "bw": "assets/bw/opc-313326.png",
    "color": "assets/color/opc-313326.jpg",
    "thumb": "assets/thumbs/opc-313326.jpg"
+  },
+  {
+   "id": "ai-chu-a",
+   "title": "Chữ A",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-a.png",
+   "color": "assets/color/ai-chu-a.jpg",
+   "thumb": "assets/thumbs/ai-chu-a.jpg"
+  },
+  {
+   "id": "ai-chu-b",
+   "title": "Chữ B",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-b.png",
+   "color": "assets/color/ai-chu-b.jpg",
+   "thumb": "assets/thumbs/ai-chu-b.jpg"
+  },
+  {
+   "id": "ai-chu-c",
+   "title": "Chữ C",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-c.png",
+   "color": "assets/color/ai-chu-c.jpg",
+   "thumb": "assets/thumbs/ai-chu-c.jpg"
+  },
+  {
+   "id": "ai-chu-d",
+   "title": "Chữ D",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-d.png",
+   "color": "assets/color/ai-chu-d.jpg",
+   "thumb": "assets/thumbs/ai-chu-d.jpg"
+  },
+  {
+   "id": "ai-chu-e",
+   "title": "Chữ E",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-e.png",
+   "color": "assets/color/ai-chu-e.jpg",
+   "thumb": "assets/thumbs/ai-chu-e.jpg"
+  },
+  {
+   "id": "ai-chu-f",
+   "title": "Chữ F",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-f.png",
+   "color": "assets/color/ai-chu-f.jpg",
+   "thumb": "assets/thumbs/ai-chu-f.jpg"
+  },
+  {
+   "id": "ai-chu-g",
+   "title": "Chữ G",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-g.png",
+   "color": "assets/color/ai-chu-g.jpg",
+   "thumb": "assets/thumbs/ai-chu-g.jpg"
+  },
+  {
+   "id": "ai-chu-h",
+   "title": "Chữ H",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-h.png",
+   "color": "assets/color/ai-chu-h.jpg",
+   "thumb": "assets/thumbs/ai-chu-h.jpg"
+  },
+  {
+   "id": "ai-chu-i",
+   "title": "Chữ I",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-i.png",
+   "color": "assets/color/ai-chu-i.jpg",
+   "thumb": "assets/thumbs/ai-chu-i.jpg"
+  },
+  {
+   "id": "ai-chu-j",
+   "title": "Chữ J",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-j.png",
+   "color": "assets/color/ai-chu-j.jpg",
+   "thumb": "assets/thumbs/ai-chu-j.jpg"
+  },
+  {
+   "id": "ai-chu-k",
+   "title": "Chữ K",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-k.png",
+   "color": "assets/color/ai-chu-k.jpg",
+   "thumb": "assets/thumbs/ai-chu-k.jpg"
+  },
+  {
+   "id": "ai-chu-l",
+   "title": "Chữ L",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-l.png",
+   "color": "assets/color/ai-chu-l.jpg",
+   "thumb": "assets/thumbs/ai-chu-l.jpg"
+  },
+  {
+   "id": "ai-chu-m",
+   "title": "Chữ M",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-m.png",
+   "color": "assets/color/ai-chu-m.jpg",
+   "thumb": "assets/thumbs/ai-chu-m.jpg"
+  },
+  {
+   "id": "ai-chu-n",
+   "title": "Chữ N",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-n.png",
+   "color": "assets/color/ai-chu-n.jpg",
+   "thumb": "assets/thumbs/ai-chu-n.jpg"
+  },
+  {
+   "id": "ai-chu-o",
+   "title": "Chữ O",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-o.png",
+   "color": "assets/color/ai-chu-o.jpg",
+   "thumb": "assets/thumbs/ai-chu-o.jpg"
+  },
+  {
+   "id": "ai-chu-p",
+   "title": "Chữ P",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-p.png",
+   "color": "assets/color/ai-chu-p.jpg",
+   "thumb": "assets/thumbs/ai-chu-p.jpg"
+  },
+  {
+   "id": "ai-chu-q",
+   "title": "Chữ Q",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-q.png",
+   "color": "assets/color/ai-chu-q.jpg",
+   "thumb": "assets/thumbs/ai-chu-q.jpg"
+  },
+  {
+   "id": "ai-chu-r",
+   "title": "Chữ R",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-r.png",
+   "color": "assets/color/ai-chu-r.jpg",
+   "thumb": "assets/thumbs/ai-chu-r.jpg"
+  },
+  {
+   "id": "ai-chu-s",
+   "title": "Chữ S",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-s.png",
+   "color": "assets/color/ai-chu-s.jpg",
+   "thumb": "assets/thumbs/ai-chu-s.jpg"
+  },
+  {
+   "id": "ai-chu-t",
+   "title": "Chữ T",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-t.png",
+   "color": "assets/color/ai-chu-t.jpg",
+   "thumb": "assets/thumbs/ai-chu-t.jpg"
+  },
+  {
+   "id": "ai-chu-u",
+   "title": "Chữ U",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-u.png",
+   "color": "assets/color/ai-chu-u.jpg",
+   "thumb": "assets/thumbs/ai-chu-u.jpg"
+  },
+  {
+   "id": "ai-chu-v",
+   "title": "Chữ V",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-v.png",
+   "color": "assets/color/ai-chu-v.jpg",
+   "thumb": "assets/thumbs/ai-chu-v.jpg"
+  },
+  {
+   "id": "ai-chu-w",
+   "title": "Chữ W",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-w.png",
+   "color": "assets/color/ai-chu-w.jpg",
+   "thumb": "assets/thumbs/ai-chu-w.jpg"
+  },
+  {
+   "id": "ai-chu-x",
+   "title": "Chữ X",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-x.png",
+   "color": "assets/color/ai-chu-x.jpg",
+   "thumb": "assets/thumbs/ai-chu-x.jpg"
+  },
+  {
+   "id": "ai-chu-y",
+   "title": "Chữ Y",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-y.png",
+   "color": "assets/color/ai-chu-y.jpg",
+   "thumb": "assets/thumbs/ai-chu-y.jpg"
+  },
+  {
+   "id": "ai-chu-z",
+   "title": "Chữ Z",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-chu-z.png",
+   "color": "assets/color/ai-chu-z.jpg",
+   "thumb": "assets/thumbs/ai-chu-z.jpg"
+  },
+  {
+   "id": "ai-so-1",
+   "title": "Số 1",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-1.png",
+   "color": "assets/color/ai-so-1.jpg",
+   "thumb": "assets/thumbs/ai-so-1.jpg"
+  },
+  {
+   "id": "ai-so-10",
+   "title": "Số 10",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-10.png",
+   "color": "assets/color/ai-so-10.jpg",
+   "thumb": "assets/thumbs/ai-so-10.jpg"
+  },
+  {
+   "id": "ai-so-2",
+   "title": "Số 2",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-2.png",
+   "color": "assets/color/ai-so-2.jpg",
+   "thumb": "assets/thumbs/ai-so-2.jpg"
+  },
+  {
+   "id": "ai-so-3",
+   "title": "Số 3",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-3.png",
+   "color": "assets/color/ai-so-3.jpg",
+   "thumb": "assets/thumbs/ai-so-3.jpg"
+  },
+  {
+   "id": "ai-so-4",
+   "title": "Số 4",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-4.png",
+   "color": "assets/color/ai-so-4.jpg",
+   "thumb": "assets/thumbs/ai-so-4.jpg"
+  },
+  {
+   "id": "ai-so-5",
+   "title": "Số 5",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-5.png",
+   "color": "assets/color/ai-so-5.jpg",
+   "thumb": "assets/thumbs/ai-so-5.jpg"
+  },
+  {
+   "id": "ai-so-6",
+   "title": "Số 6",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-6.png",
+   "color": "assets/color/ai-so-6.jpg",
+   "thumb": "assets/thumbs/ai-so-6.jpg"
+  },
+  {
+   "id": "ai-so-7",
+   "title": "Số 7",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-7.png",
+   "color": "assets/color/ai-so-7.jpg",
+   "thumb": "assets/thumbs/ai-so-7.jpg"
+  },
+  {
+   "id": "ai-so-8",
+   "title": "Số 8",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-8.png",
+   "color": "assets/color/ai-so-8.jpg",
+   "thumb": "assets/thumbs/ai-so-8.jpg"
+  },
+  {
+   "id": "ai-so-9",
+   "title": "Số 9",
+   "topic": "chu-cai-chu-so",
+   "topicName": "Chữ cái và chữ số",
+   "credit": "AI (FLUX)",
+   "bw": "assets/bw/ai-so-9.png",
+   "color": "assets/color/ai-so-9.jpg",
+   "thumb": "assets/thumbs/ai-so-9.jpg"
   }
  ]
 }
