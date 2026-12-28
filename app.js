@@ -626,9 +626,11 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
         if (state.current) {
-          e.preventDefault();
           printCurrent('color');
+        } else {
+          showToast('Hãy mở một tranh rồi bấm Ctrl+P để in nhé!');
         }
       }
     });
