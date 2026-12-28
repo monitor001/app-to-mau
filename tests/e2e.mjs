@@ -246,6 +246,30 @@ async function main() {
       return `${r.title} (${r.canvasW}x${r.canvasH})`;
     });
 
+    await test('sample-panel-no-overlap', async () => {
+      const r = await evalJS(`(() => {
+        const c = document.getElementById('canvasWrap').getBoundingClientRect();
+        const s = document.getElementById('samplePanel').getBoundingClientRect();
+        const overlap = !(c.right <= s.left || s.right <= c.left || c.bottom <= s.top || s.bottom <= c.top);
+        return { overlap, c: [Math.round(c.left), Math.round(c.top), Math.round(c.right), Math.round(c.bottom)], s: [Math.round(s.left), Math.round(s.top), Math.round(s.right), Math.round(s.bottom)] };
+      })()`);
+      if (r.overlap) throw new Error('sample panel overlaps canvas: ' + JSON.stringify(r));
+      return 'no overlap';
+    });
+
+    await test('canvas-uses-space', async () => {
+      const r = await evalJS(`(() => {
+        const wrap = document.getElementById('canvasWrap').getBoundingClientRect();
+        const area = document.getElementById('canvasArea').getBoundingClientRect();
+        const ws = document.getElementById('playArea').getBoundingClientRect();
+        return { wrapW: Math.round(wrap.width), wrapH: Math.round(wrap.height), areaW: Math.round(area.width), areaH: Math.round(area.height), wsW: Math.round(ws.width), wsH: Math.round(ws.height) };
+      })()`);
+      const fitsHeight = r.wrapH >= r.wsH * 0.9;
+      const fitsWidth = r.wrapW >= r.areaW * 0.9;
+      if (!fitsHeight && !fitsWidth) throw new Error('canvas too small: ' + JSON.stringify(r));
+      return `canvas ${r.wrapW}x${r.wrapH}, area ${r.areaW}x${r.areaH}, play ${r.wsW}x${r.wsH}`;
+    });
+
     await test('save-blob', async () => {
       const r = await evalJS(`(async () => {
         const c = document.getElementById('colorCanvas');
@@ -460,8 +484,17 @@ async function main() {
       await waitFor(() => evalJS(`!document.getElementById('colorView').hidden && document.getElementById('canvasLoading').hidden && document.getElementById('colorCanvas').width > 0`));
       const color = await evalJS(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
       if (color.sw > color.iw + 1) throw new Error('color overflow ' + color.sw + ' > ' + color.iw);
+      const layout = await evalJS(`(() => {
+        const c = document.getElementById('canvasWrap').getBoundingClientRect();
+        const s = document.getElementById('samplePanel').getBoundingClientRect();
+        const area = document.getElementById('canvasArea').getBoundingClientRect();
+        const overlap = !(c.right <= s.left || s.right <= c.left || c.bottom <= s.top || s.bottom <= c.top);
+        return { overlap, wrapW: Math.round(c.width), areaW: Math.round(area.width), wrapH: Math.round(c.height), areaH: Math.round(area.height) };
+      })()`);
+      if (layout.overlap) throw new Error('mobile sample overlaps canvas');
+      if (layout.wrapW < layout.areaW * 0.9 && layout.wrapH < layout.areaH * 0.9) throw new Error('mobile canvas too small');
       await cdp.send('Emulation.clearDeviceMetricsOverride');
-      return `gallery ${gallery.sw}/${gallery.iw}, color ${color.sw}/${color.iw}`;
+      return `gallery ${gallery.sw}/${gallery.iw}, color ${color.sw}/${color.iw}, canvas ${layout.wrapW}x${layout.wrapH}`;
     });
 
     await test('no-console-errors', async () => {

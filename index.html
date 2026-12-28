@@ -68,15 +68,24 @@
             </label>
           </aside>
 
-          <div class="canvas-area" id="canvasArea">
-            <div class="canvas-wrap" id="canvasWrap">
-              <canvas id="colorCanvas" width="1024" height="1024" aria-label="Tranh tô màu"></canvas>
-              <div id="canvasLoading" class="canvas-loading">Đang mở tranh...</div>
-              <button id="refOverlay" class="ref-overlay" type="button" aria-label="Xem mẫu màu lớn" title="Bấm để xem mẫu màu lớn">
-                <img id="refImg" class="ref-overlay-img" alt="Tranh mẫu màu">
-                <span class="ref-overlay-label">Mẫu màu</span>
-              </button>
+          <div class="play-area" id="playArea">
+            <div class="canvas-area" id="canvasArea">
+              <div class="canvas-wrap" id="canvasWrap">
+                <canvas id="colorCanvas" width="1024" height="1024" aria-label="Tranh tô màu"></canvas>
+                <div id="canvasLoading" class="canvas-loading">Đang mở tranh...</div>
+              </div>
             </div>
+
+            <aside class="sample-panel" id="samplePanel" aria-label="Mẫu màu">
+              <div class="sample-head">
+                <h3>🖼️ Mẫu màu</h3>
+                <button id="btnRefBig" class="btn btn-small" type="button">Xem to</button>
+              </div>
+              <button id="refOverlay" class="sample-img-btn" type="button" aria-label="Xem mẫu màu lớn" title="Bấm để xem mẫu màu lớn">
+                <img id="refImg" class="sample-img" alt="Tranh mẫu màu">
+              </button>
+              <p class="sample-note">Bé nhìn mẫu rồi tô theo nhé!</p>
+            </aside>
           </div>
         </div>
       </section>

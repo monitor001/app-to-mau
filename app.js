@@ -36,6 +36,7 @@
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const canvasWrap = $('canvasWrap');
   const canvasArea = $('canvasArea');
+  const playArea = $('playArea');
   const canvasLoading = $('canvasLoading');
   const refImg = $('refImg');
   const refModal = $('refModal');
@@ -172,17 +173,41 @@
   /* ---------- coloring view ---------- */
   function fitCanvas() {
     if (!state.bwImg || !canvasArea || !canvasWrap) return;
-    const area = canvasArea.getBoundingClientRect();
-    if (area.width <= 0 || area.height <= 0) return;
     const ar = state.bwImg.naturalWidth / state.bwImg.naturalHeight;
-    let w = area.width;
-    let h = w / ar;
-    if (h > area.height) {
-      h = area.height;
-      w = h * ar;
+    const wide = window.matchMedia('(min-width: 901px)').matches;
+    if (wide && playArea) {
+      const playRect = playArea.getBoundingClientRect();
+      if (playRect.width <= 0 || playRect.height <= 0) return;
+      const sampleMin = 240;
+      const gap = 10;
+      const availW = Math.max(120, playRect.width - sampleMin - gap);
+      const availH = playRect.height;
+      let w = availW;
+      let h = w / ar;
+      if (h > availH) {
+        h = availH;
+        w = h * ar;
+      }
+      w = Math.max(1, Math.floor(w));
+      h = Math.max(1, Math.floor(h));
+      canvasWrap.style.width = w + 'px';
+      canvasWrap.style.height = h + 'px';
+      canvasArea.style.flex = '0 0 ' + w + 'px';
+      canvasArea.style.width = w + 'px';
+    } else {
+      canvasArea.style.flex = '1 1 auto';
+      canvasArea.style.width = '';
+      const area = canvasArea.getBoundingClientRect();
+      if (area.width <= 0 || area.height <= 0) return;
+      let w = area.width;
+      let h = w / ar;
+      if (h > area.height) {
+        h = area.height;
+        w = h * ar;
+      }
+      canvasWrap.style.width = Math.max(1, Math.floor(w)) + 'px';
+      canvasWrap.style.height = Math.max(1, Math.floor(h)) + 'px';
     }
-    canvasWrap.style.width = Math.max(1, Math.floor(w)) + 'px';
-    canvasWrap.style.height = Math.max(1, Math.floor(h)) + 'px';
   }
 
   function openPage(page) {
