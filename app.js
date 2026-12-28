@@ -34,6 +34,8 @@
   const pageTitle = $('pageTitle');
   const canvas = $('colorCanvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const lineCanvas = $('lineCanvas');
+  const lineCtx = lineCanvas.getContext('2d', { willReadFrequently: true });
   const canvasWrap = $('canvasWrap');
   const canvasArea = $('canvasArea');
   const playArea = $('playArea');
@@ -42,6 +44,10 @@
   const refModal = $('refModal');
   const refModalImg = $('refModalImg');
   const refModalTitle = $('refModalTitle');
+  const printModal = $('printModal');
+  const printTitle = $('printTitle');
+  const printMain = $('printMain');
+  const printSample = $('printSample');
   const paletteEl = $('palette');
   const currentColorDot = $('currentColorDot');
   const currentColorName = $('currentColorName');
@@ -62,6 +68,7 @@
     current: null,
     currentIndex: -1,
     bwImg: null,
+    lineMask: null,
     tool: 'fill',
     color: PALETTE[0].hex,
     brushSize: 18,
@@ -230,7 +237,26 @@
       state.bwImg = img;
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
-      ctx.drawImage(img, 0, 0);
+      lineCanvas.width = img.naturalWidth;
+      lineCanvas.height = img.naturalHeight;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      lineCtx.clearRect(0, 0, lineCanvas.width, lineCanvas.height);
+      lineCtx.drawImage(img, 0, 0);
+      const lineData = lineCtx.getImageData(0, 0, lineCanvas.width, lineCanvas.height);
+      const ld = lineData.data;
+      const mask = new Uint8Array(lineCanvas.width * lineCanvas.height);
+      for (let i = 0, p = 0; i < ld.length; i += 4, p++) {
+        const lum = 0.299 * ld[i] + 0.587 * ld[i + 1] + 0.114 * ld[i + 2];
+        const alpha = 255 - lum;
+        ld[i] = 0;
+        ld[i + 1] = 0;
+        ld[i + 2] = 0;
+        ld[i + 3] = alpha;
+        mask[p] = alpha > 128 ? 1 : 0;
+      }
+      lineCtx.putImageData(lineData, 0, 0);
+      state.lineMask = mask;
       canvasLoading.hidden = true;
       fitCanvas();
       requestAnimationFrame(fitCanvas);
@@ -301,9 +327,8 @@
   function resetCanvas() {
     if (!state.bwImg) return;
     pushUndo();
-    canvas.width = state.bwImg.naturalWidth;
-    canvas.height = state.bwImg.naturalHeight;
-    ctx.drawImage(state.bwImg, 0, 0);
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
     playTone(440, 0.1);
   }
 
@@ -323,7 +348,7 @@
     const tr = data[start];
     const tg = data[start + 1];
     const tb = data[start + 2];
-    if (tr + tg + tb < 180) return false; // dark outline
+    if (state.lineMask && state.lineMask[y * w + x]) return false; // line art
     const rgb = hexToRgb(hex);
     const fr = rgb[0], fg = rgb[1], fb = rgb[2];
     if (Math.abs(tr - fr) < 8 && Math.abs(tg - fg) < 8 && Math.abs(tb - fb) < 8) return false;
@@ -331,6 +356,7 @@
     const visited = new Uint8Array(w * h);
     const stack = [x, y];
     const match = (px, py) => {
+      if (state.lineMask && state.lineMask[py * w + px]) return false;
       const p = (py * w + px) * 4;
       if (visited[py * w + px]) return false;
       return Math.abs(data[p] - tr) <= tol && Math.abs(data[p + 1] - tg) <= tol && Math.abs(data[p + 2] - tb) <= tol;
@@ -444,10 +470,22 @@
     if (card) card.classList.add('done');
   }
 
+  function composeCanvas() {
+    const out = document.createElement('canvas');
+    out.width = canvas.width;
+    out.height = canvas.height;
+    const octx = out.getContext('2d');
+    octx.fillStyle = '#fff';
+    octx.fillRect(0, 0, out.width, out.height);
+    octx.drawImage(canvas, 0, 0);
+    octx.drawImage(lineCanvas, 0, 0);
+    return out;
+  }
+
   function saveCanvas() {
     if (!state.current) return;
     try {
-      canvas.toBlob((blob) => {
+      composeCanvas().toBlob((blob) => {
         if (!blob) {
           showToast('Chưa lưu được, bé thử lại nhé!');
           return;
@@ -476,9 +514,49 @@
     document.body.style.overflow = 'hidden';
   }
 
+  function openPrintModal() {
+    if (!state.current) {
+      showToast('Hãy chọn một tranh để in nhé!');
+      return;
+    }
+    printModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
   function closeModal() {
     refModal.hidden = true;
+    printModal.hidden = true;
     document.body.style.overflow = '';
+  }
+
+  function waitImage(img) {
+    return new Promise((resolve) => {
+      if (img.complete && img.naturalWidth > 0) {
+        resolve();
+        return;
+      }
+      const done = () => {
+        img.removeEventListener('load', done);
+        img.removeEventListener('error', done);
+        resolve();
+      };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+    });
+  }
+
+  async function printCurrent(mode) {
+    if (!state.current) return;
+    const page = state.current;
+    printTitle.textContent = page.title;
+    printSample.src = page.color;
+    if (mode === 'bw') {
+      printMain.src = page.bw;
+    } else {
+      printMain.src = composeCanvas().toDataURL('image/png');
+    }
+    await Promise.all([waitImage(printMain), waitImage(printSample)]);
+    window.print();
   }
 
   function updateSoundBtn() {
@@ -497,7 +575,7 @@
         for (let y = Math.floor(h * 0.15); y < h * 0.85 && !found; y += 5) {
           for (let x = Math.floor(w * 0.15); x < w * 0.85; x += 5) {
             const p = (y * w + x) * 4;
-            if (img.data[p] > 240 && img.data[p + 1] > 240 && img.data[p + 2] > 240) {
+            if (img.data[p] > 240 && img.data[p + 1] > 240 && img.data[p + 2] > 240 && (!state.lineMask || !state.lineMask[y * w + x])) {
               found = [x, y];
               break;
             }
@@ -529,6 +607,9 @@
     $('btnUndo').addEventListener('click', undo);
     $('btnReset').addEventListener('click', resetCanvas);
     $('btnSave').addEventListener('click', saveCanvas);
+    $('btnPrint').addEventListener('click', openPrintModal);
+    $('btnPrintColor').addEventListener('click', () => { closeModal(); printCurrent('color'); });
+    $('btnPrintBw').addEventListener('click', () => { closeModal(); printCurrent('bw'); });
     $('refOverlay').addEventListener('click', openRefModal);
     window.addEventListener('resize', fitCanvas);
     window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 200));
@@ -544,6 +625,18 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+        if (state.current) {
+          e.preventDefault();
+          printCurrent('color');
+        }
+      }
+    });
+    window.addEventListener('beforeprint', () => {
+      if (!state.current) return;
+      printTitle.textContent = state.current.title;
+      printSample.src = state.current.color;
+      printMain.src = composeCanvas().toDataURL('image/png');
     });
 
     canvas.addEventListener('pointerdown', (ev) => {

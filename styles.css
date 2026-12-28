@@ -359,14 +359,24 @@ button { font-family: inherit; }
   overflow: hidden;
   border: 3px solid #fff;
 }
-#colorCanvas {
+#colorCanvas, #lineCanvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   max-width: 100%;
   display: block;
+}
+#colorCanvas {
+  z-index: 1;
   touch-action: none;
   cursor: crosshair;
   background: #fff;
+}
+#lineCanvas {
+  z-index: 2;
+  pointer-events: none;
+  background: transparent;
 }
 .canvas-loading {
   position: absolute;
@@ -456,6 +466,27 @@ button { font-family: inherit; }
   font-size: 20px;
   font-weight: 800;
   cursor: pointer;
+}
+.print-modal-card { max-width: min(92vw, 420px); }
+.print-modal-note { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.print-options { display: flex; flex-direction: column; gap: 10px; }
+.print-options .btn { padding: 14px 16px; font-size: 16px; }
+.print-options .btn.primary { background: var(--green); border-color: #4caf50; color: #1b4d1b; box-shadow: 0 3px 0 #4caf50; }
+
+/* ---------- print ---------- */
+.print-area { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .app-shell, .modal, .toast { display: none !important; }
+  .print-area { display: block !important; }
+  .print-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8mm; margin-bottom: 6mm; }
+  .print-header h1 { margin: 0; font-size: 20pt; color: #222; flex: 1; }
+  .print-sample { width: 38mm; flex: 0 0 auto; text-align: center; }
+  .print-sample img { width: 100%; border: 1px solid #999; border-radius: 2mm; display: block; }
+  .print-sample span { display: block; font-size: 9pt; color: #555; margin-top: 1mm; }
+  .print-main { display: block; max-width: 100%; max-height: 210mm; margin: 0 auto; object-fit: contain; }
+  .print-footer { text-align: center; font-size: 9pt; color: #666; margin-top: 4mm; }
 }
 
 /* ---------- toast ---------- */

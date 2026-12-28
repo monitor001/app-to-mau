@@ -284,12 +284,15 @@ async function main() {
         const c = document.getElementById('colorCanvas');
         const ctx = c.getContext('2d');
         const w = c.width, h = c.height;
+        const lc = document.getElementById('lineCanvas');
+        const lctx = lc.getContext('2d');
+        const ld = lctx.getImageData(0, 0, w, h).data;
         const findWhite = () => {
           const d = ctx.getImageData(0, 0, w, h).data;
           for (let y = Math.floor(h * 0.2); y < h * 0.8; y += 5) {
             for (let x = Math.floor(w * 0.2); x < w * 0.8; x += 5) {
               const p = (y * w + x) * 4;
-              if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240) return { x, y };
+              if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240 && ld[p + 3] < 128) return { x, y };
             }
           }
           return null;
@@ -328,11 +331,14 @@ async function main() {
         const ctx = c.getContext('2d');
         const w = c.width, h = c.height;
         let pt = null;
+        const lc = document.getElementById('lineCanvas');
+        const lctx = lc.getContext('2d');
+        const ld = lctx.getImageData(0, 0, w, h).data;
         const d = ctx.getImageData(0, 0, w, h).data;
         for (let y = Math.floor(h * 0.2); y < h * 0.8 && !pt; y += 5) {
           for (let x = Math.floor(w * 0.2); x < w * 0.8; x += 5) {
             const p = (y * w + x) * 4;
-            if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240) { pt = { x, y }; break; }
+            if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240 && ld[p + 3] < 128) { pt = { x, y }; break; }
           }
         }
         if (!pt) return { error: 'no white pixel' };
@@ -376,6 +382,52 @@ async function main() {
       return 'brush draw + undo OK';
     });
 
+    await test('brush-keeps-lines', async () => {
+      const r = await evalJS(`(async () => {
+        document.getElementById('btnBrush').click();
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const lc = document.getElementById('lineCanvas');
+        const lctx = lc.getContext('2d');
+        const w = c.width, h = c.height;
+        const ld = lctx.getImageData(0, 0, w, h).data;
+        let pt = null;
+        for (let y = Math.floor(h * 0.2); y < h * 0.8 && !pt; y += 3) {
+          for (let x = Math.floor(w * 0.2); x < w * 0.8; x += 3) {
+            const p = (y * w + x) * 4;
+            if (ld[p + 3] > 128) { pt = { x, y }; break; }
+          }
+        }
+        if (!pt) return { error: 'no line pixel' };
+        const rect = c.getBoundingClientRect();
+        const cx = rect.left + (pt.x + 0.5) * rect.width / w;
+        const cy = rect.top + (pt.y + 0.5) * rect.height / h;
+        const before = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: cx, clientY: cy, pointerId: 3, bubbles: true, cancelable: true }));
+        c.dispatchEvent(new PointerEvent('pointerup', { clientX: cx, clientY: cy, pointerId: 3, bubbles: true, cancelable: true }));
+        const after = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        const lineAlpha = lctx.getImageData(pt.x, pt.y, 1, 1).data[3];
+        return { pt, before, after, lineAlpha };
+      })()`);
+      if (r.error) throw new Error(r.error);
+      await screenshot('brush-keeps-lines.png');
+      const u = await evalJS(`(() => {
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const pt = ${JSON.stringify(r.pt)};
+        document.getElementById('btnUndo').click();
+        const undone = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        document.getElementById('btnFill').click();
+        return { undone };
+      })()`);
+      const changed = JSON.stringify(r.before) !== JSON.stringify(r.after);
+      const restored = JSON.stringify(r.before) === JSON.stringify(u.undone);
+      if (!changed) throw new Error('brush did not paint under line');
+      if (!(r.lineAlpha > 128)) throw new Error('line layer lost line');
+      if (!restored) throw new Error('brush undo failed');
+      return `line alpha=${r.lineAlpha}, brush under line OK`;
+    });
+
     await test('reference-modal', async () => {
       const r = await evalJS(`(() => {
         document.getElementById('refOverlay').click();
@@ -402,6 +454,58 @@ async function main() {
       if (!r.open) throw new Error('overlay did not open modal');
       if (!r.loaded) throw new Error('modal image not loaded');
       return 'overlay + modal image OK';
+    });
+
+    await test('print-modal-and-area', async () => {
+      const r = await evalJS(`(async () => {
+        window.__printed = 0;
+        window.print = () => { window.__printed += 1; };
+        document.getElementById('btnPrint').click();
+        const modalOpen = !document.getElementById('printModal').hidden;
+        document.getElementById('btnPrintColor').click();
+        for (let i = 0; i < 50 && window.__printed === 0; i++) await new Promise((r) => setTimeout(r, 100));
+        return {
+          modalOpen,
+          printed: window.__printed,
+          title: document.getElementById('printTitle').textContent,
+          mainSrc: document.getElementById('printMain').src,
+          sampleSrc: document.getElementById('printSample').src,
+        };
+      })()`);
+      if (!r.modalOpen) throw new Error('print modal did not open');
+      if (r.printed < 1) throw new Error('window.print not called');
+      if (!r.title) throw new Error('print title empty');
+      if (!r.mainSrc.startsWith('data:image/png')) throw new Error('print main not data URL');
+      if (!r.sampleSrc.includes('assets/color/')) throw new Error('print sample src=' + r.sampleSrc);
+      return `printed=${r.printed}, title=${r.title}`;
+    });
+
+    await test('print-bw-mode', async () => {
+      const r = await evalJS(`(async () => {
+        window.__printed = 0;
+        window.print = () => { window.__printed += 1; };
+        document.getElementById('btnPrint').click();
+        document.getElementById('btnPrintBw').click();
+        for (let i = 0; i < 50 && window.__printed === 0; i++) await new Promise((r) => setTimeout(r, 100));
+        return { printed: window.__printed, mainSrc: document.getElementById('printMain').src };
+      })()`);
+      if (r.printed < 1) throw new Error('window.print not called');
+      if (!r.mainSrc.includes('assets/bw/')) throw new Error('bw print main src=' + r.mainSrc);
+      return 'bw print OK';
+    });
+
+    await test('print-ctrl-p', async () => {
+      const r = await evalJS(`(async () => {
+        window.__printed = 0;
+        window.print = () => { window.__printed += 1; };
+        const ev = new KeyboardEvent('keydown', { key: 'p', ctrlKey: true, bubbles: true, cancelable: true });
+        document.dispatchEvent(ev);
+        for (let i = 0; i < 50 && window.__printed === 0; i++) await new Promise((r) => setTimeout(r, 100));
+        return { printed: window.__printed, prevented: ev.defaultPrevented };
+      })()`);
+      if (r.printed < 1) throw new Error('Ctrl+P did not print');
+      if (!r.prevented) throw new Error('Ctrl+P default not prevented');
+      return 'Ctrl+P OK';
     });
 
     await test('prev-next-navigation', async () => {

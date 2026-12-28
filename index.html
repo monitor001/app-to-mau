@@ -21,6 +21,7 @@
       </button>
       <div class="top-actions">
         <span id="progressPill" class="pill" title="Số tranh bé đã tô xong">⭐ <span id="doneCount">0</span>/<span id="totalCount">0</span></span>
+        <button id="btnPrint" class="icon-btn" type="button" aria-label="In tranh" title="In tranh (Ctrl+P)">🖨️</button>
         <button id="btnSound" class="icon-btn" type="button" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
       </div>
     </header>
@@ -72,6 +73,7 @@
             <div class="canvas-area" id="canvasArea">
               <div class="canvas-wrap" id="canvasWrap">
                 <canvas id="colorCanvas" width="1024" height="1024" aria-label="Tranh tô màu"></canvas>
+                <canvas id="lineCanvas" width="1024" height="1024" aria-hidden="true"></canvas>
                 <div id="canvasLoading" class="canvas-loading">Đang mở tranh...</div>
               </div>
             </div>
@@ -99,6 +101,31 @@
       <h3 id="refModalTitle">Mẫu màu</h3>
       <img id="refModalImg" alt="Mẫu màu lớn">
     </div>
+  </div>
+
+  <div id="printModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="printModal"></div>
+    <div class="modal-card print-modal-card" role="dialog" aria-modal="true" aria-label="In tranh">
+      <button class="modal-close" type="button" data-close="printModal" aria-label="Đóng">✕</button>
+      <h3>🖨️ In tranh</h3>
+      <p class="print-modal-note">Chọn kiểu in. Hộp thoại in của trình duyệt sẽ hiện ra — chọn máy in thật của bạn.</p>
+      <div class="print-options">
+        <button id="btnPrintColor" class="btn primary" type="button">🖨️ In tranh đã tô</button>
+        <button id="btnPrintBw" class="btn" type="button">📄 In tranh trắng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea" class="print-area" aria-hidden="true">
+    <div class="print-header">
+      <h1 id="printTitle"></h1>
+      <div class="print-sample">
+        <img id="printSample" alt="Mẫu màu">
+        <span>Mẫu màu</span>
+      </div>
+    </div>
+    <img id="printMain" class="print-main" alt="Tranh tô màu">
+    <p class="print-footer">APP Tô màu — Bé vui tô màu</p>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
