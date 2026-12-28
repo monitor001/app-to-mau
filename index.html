@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>APP Tô màu — Bé vui tô màu</title>
+  <meta name="description" content="Ứng dụng tô màu vui nhộn cho bé 2-5 tuổi: 101 tranh, tô màu bằng cách chạm, cọ vẽ, mẫu màu lớn, lưu tranh.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button id="btnHome" class="brand" type="button" aria-label="Về trang chọn tranh">
+        <span class="brand-icon" aria-hidden="true">🎨</span>
+        <span class="brand-text">
+          <strong>APP Tô màu</strong>
+          <small>Bé vui tô màu</small>
+        </span>
+      </button>
+      <div class="top-actions">
+        <span id="progressPill" class="pill" title="Số tranh bé đã tô xong">⭐ <span id="doneCount">0</span>/<span id="totalCount">0</span></span>
+        <button id="btnSound" class="icon-btn" type="button" aria-label="Bật/tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="galleryView" class="view">
+        <div class="hero">
+          <h1>Hôm nay bé muốn tô tranh gì?</h1>
+          <p>Chọn một bức tranh, chọn màu yêu thích rồi chạm vào hình để tô nhé!</p>
+        </div>
+        <div id="topicChips" class="chips" role="tablist" aria-label="Chọn chủ đề"></div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+        <p id="galleryEmpty" class="empty" hidden>Không có tranh trong chủ đề này.</p>
+      </section>
+
+      <section id="colorView" class="view color-view" hidden>
+        <div class="color-topbar">
+          <button id="btnBack" class="btn btn-ghost" type="button">← Chọn tranh khác</button>
+          <div class="page-nav">
+            <button id="btnPrev" class="btn btn-ghost" type="button" aria-label="Tranh trước">‹ Trước</button>
+            <h2 id="pageTitle" class="page-title">Đang mở tranh...</h2>
+            <button id="btnNext" class="btn btn-ghost" type="button" aria-label="Tranh sau">Sau ›</button>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <aside class="left-rail" aria-label="Bảng màu và công cụ">
+            <div class="rail-title">🎨 Màu</div>
+            <div id="palette" class="palette" role="group" aria-label="Bảng màu"></div>
+            <div class="current-color">
+              <span id="currentColorDot" class="color-dot"></span>
+              <span id="currentColorName">Đỏ</span>
+            </div>
+            <div class="rail-divider"></div>
+            <div class="rail-tools">
+              <button id="btnFill" class="rail-btn active" type="button" aria-pressed="true" title="Tô màu theo mảng">🪣<span>Tô</span></button>
+              <button id="btnBrush" class="rail-btn" type="button" aria-pressed="false" title="Cọ vẽ tự do">🖌️<span>Cọ</span></button>
+              <button id="btnUndo" class="rail-btn" type="button" title="Hoàn tác">↩️<span>Lùi</span></button>
+              <button id="btnReset" class="rail-btn" type="button" title="Tô lại từ đầu">🔄<span>Lại</span></button>
+              <button id="btnSave" class="rail-btn primary" type="button" title="Lưu tranh">💾<span>Lưu</span></button>
+            </div>
+            <label class="brush-size" id="brushSizeWrap" hidden>
+              <span>Cỡ cọ</span>
+              <input id="brushSize" type="range" min="4" max="48" value="18">
+            </label>
+          </aside>
+
+          <div class="canvas-area" id="canvasArea">
+            <div class="canvas-wrap" id="canvasWrap">
+              <canvas id="colorCanvas" width="1024" height="1024" aria-label="Tranh tô màu"></canvas>
+              <div id="canvasLoading" class="canvas-loading">Đang mở tranh...</div>
+              <button id="refOverlay" class="ref-overlay" type="button" aria-label="Xem mẫu màu lớn" title="Bấm để xem mẫu màu lớn">
+                <img id="refImg" class="ref-overlay-img" alt="Tranh mẫu màu">
+                <span class="ref-overlay-label">Mẫu màu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="refModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="refModal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Mẫu màu lớn">
+      <button class="modal-close" type="button" data-close="refModal" aria-label="Đóng">✕</button>
+      <h3 id="refModalTitle">Mẫu màu</h3>
+      <img id="refModalImg" alt="Mẫu màu lớn">
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/pages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+// Kiểm thử nội bộ APP Tô màu bằng Edge headless + Chrome DevTools Protocol.
+// Chạy: node tests/e2e.mjs
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const APP_DIR = path.resolve(__dirname, '..');
+const EDGE = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+const PORT = 5190;
+const CDP_PORT = 9222;
+const BASE = `http://127.0.0.1:${PORT}`;
+const SHOTS = path.join(__dirname, 'screenshots');
+fs.mkdirSync(SHOTS, { recursive: true });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+class CDP {
+  constructor(wsUrl) {
+    this.ws = new WebSocket(wsUrl);
+    this.id = 0;
+    this.pending = new Map();
+    this.handlers = new Map();
+  }
+  async open() {
+    await new Promise((resolve, reject) => {
+      this.ws.onopen = resolve;
+      this.ws.onerror = reject;
+    });
+    this.ws.onmessage = (ev) => {
+      const msg = JSON.parse(ev.data);
+      if (msg.id) {
+        const p = this.pending.get(msg.id);
+        if (p) {
+          this.pending.delete(msg.id);
+          if (msg.error) p.reject(new Error(msg.error.message));
+          else p.resolve(msg.result);
+        }
+      } else if (msg.method) {
+        const hs = this.handlers.get(msg.method) || [];
+        for (const h of hs) h(msg.params);
+      }
+    };
+  }
+  send(method, params = {}) {
+    const id = ++this.id;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  on(method, handler) {
+    if (!this.handlers.has(method)) this.handlers.set(method, []);
+    this.handlers.get(method).push(handler);
+  }
+  close() {
+    try { this.ws.close(); } catch (e) { /* ignore */ }
+  }
+}
+
+async function waitHttp(url, timeout = 15000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return true;
+    } catch (e) { /* retry */ }
+    await sleep(200);
+  }
+  throw new Error('Timeout waiting for ' + url);
+}
+
+async function main() {
+  const server = spawn(process.execPath, ['serve.mjs'], { cwd: APP_DIR, stdio: 'ignore' });
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'edgeprof-e2e-'));
+  const edge = spawn(EDGE, [
+    '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+    `--user-data-dir=${profile}`, `--remote-debugging-port=${CDP_PORT}`, '--window-size=1280,900',
+    'about:blank',
+  ], { stdio: 'ignore' });
+
+  let cdp;
+  const results = [];
+  const consoleErrors = [];
+
+  try {
+    await waitHttp(BASE + '/');
+    await waitHttp(`http://127.0.0.1:${CDP_PORT}/json/version`);
+    const targets = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json`)).json();
+    const pageTarget = targets.find((t) => t.type === 'page');
+    if (!pageTarget) throw new Error('No page target');
+    cdp = new CDP(pageTarget.webSocketDebuggerUrl);
+    await cdp.open();
+    await cdp.send('Page.enable');
+    await cdp.send('Runtime.enable');
+    await cdp.send('Log.enable');
+    await cdp.send('Page.setDownloadBehavior', { behavior: 'deny' }).catch(() => {});
+
+    cdp.on('Runtime.exceptionThrown', (p) => {
+      consoleErrors.push('EXCEPTION: ' + (p.exceptionDetails.exception?.description || p.exceptionDetails.text));
+    });
+    cdp.on('Runtime.consoleAPICalled', (p) => {
+      if (p.type === 'error') consoleErrors.push('CONSOLE: ' + p.args.map((a) => a.value || a.description || '').join(' '));
+    });
+
+    async function evalJS(expression) {
+      const r = await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+      if (r.exceptionDetails) {
+        throw new Error('JS exception: ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text));
+      }
+      return r.result.value;
+    }
+
+    async function waitFor(fn, timeout = 8000, interval = 100) {
+      const start = Date.now();
+      while (Date.now() - start < timeout) {
+        if (await fn()) return true;
+        await sleep(interval);
+      }
+      throw new Error('Timeout in waitFor');
+    }
+
+    async function navigate(url) {
+      const loaded = new Promise((resolve) => cdp.on('Page.loadEventFired', resolve));
+      await cdp.send('Page.navigate', { url });
+      await loaded;
+      await waitFor(() => evalJS('document.readyState === "complete" && !!window.APP_DATA'));
+      await sleep(300);
+    }
+
+    async function screenshot(name) {
+      const r = await cdp.send('Page.captureScreenshot', { format: 'png' });
+      fs.writeFileSync(path.join(SHOTS, name), Buffer.from(r.data, 'base64'));
+    }
+
+    async function test(name, fn) {
+      try {
+        const detail = await fn();
+        results.push({ name, ok: true, detail: detail || '' });
+        console.log('PASS', name, detail || '');
+      } catch (e) {
+        results.push({ name, ok: false, detail: e.message });
+        console.log('FAIL', name, '-', e.message);
+      }
+    }
+
+    // ---------- tests ----------
+    await navigate(BASE + '/');
+
+    await test('data-integrity', async () => {
+      const r = await evalJS(`(() => {
+        const d = window.APP_DATA;
+        const bad = d.pages.filter(p => !p.id || !p.title || !p.topic || !p.bw || !p.color || !p.thumb);
+        return { pages: d.pages.length, topics: d.topics.length, bad: bad.length };
+      })()`);
+      if (r.pages !== 101) throw new Error('pages=' + r.pages);
+      if (r.topics !== 19) throw new Error('topics=' + r.topics);
+      if (r.bad !== 0) throw new Error('bad pages=' + r.bad);
+      return `${r.pages} pages, ${r.topics} topics`;
+    });
+
+    await test('assets-all-load', async () => {
+      const r = await evalJS(`(async () => {
+        const d = window.APP_DATA;
+        const urls = [];
+        for (const p of d.pages) urls.push(p.bw, p.color, p.thumb);
+        const res = await Promise.all(urls.map(async (u) => {
+          try { const r = await fetch(u, { method: 'HEAD' }); return r.ok; } catch (e) { return false; }
+        }));
+        const bad = urls.filter((u, i) => !res[i]);
+        return { total: urls.length, bad: bad.slice(0, 5), badCount: bad.length };
+      })()`);
+      if (r.badCount !== 0) throw new Error('bad assets: ' + r.bad.join(', '));
+      return `${r.total} asset URLs OK`;
+    });
+
+    await test('assets-decode', async () => {
+      const r = await evalJS(`(async () => {
+        const d = window.APP_DATA;
+        const urls = [];
+        for (const p of d.pages) urls.push(p.bw, p.color);
+        const results = await Promise.all(urls.map((u) => new Promise((res) => {
+          const im = new Image();
+          im.onload = () => res(im.naturalWidth > 0);
+          im.onerror = () => res(false);
+          im.src = u;
+        })));
+        return { total: urls.length, bad: urls.filter((u, i) => !results[i]).slice(0, 5), badCount: results.filter((x) => !x).length };
+      })()`);
+      if (r.badCount) throw new Error('decode failed: ' + r.bad.join(', '));
+      return `${r.total} images decoded`;
+    });
+
+    await test('gallery-render', async () => {
+      const r = await evalJS(`({
+        cards: document.querySelectorAll('.page-card').length,
+        chips: document.querySelectorAll('.chip').length,
+        total: document.getElementById('totalCount').textContent,
+      })`);
+      if (r.cards !== 101) throw new Error('cards=' + r.cards);
+      if (r.chips !== 20) throw new Error('chips=' + r.chips);
+      if (r.total !== '101') throw new Error('total=' + r.total);
+      return `${r.cards} cards, ${r.chips} chips`;
+    });
+
+    await test('topic-filter', async () => {
+      const r = await evalJS(`(() => {
+        const chip = document.querySelector('.chip[data-topic="trai-cay"]');
+        chip.click();
+        const filtered = document.querySelectorAll('.page-card').length;
+        document.querySelector('.chip[data-topic="all"]').click();
+        const all = document.querySelectorAll('.page-card').length;
+        return { filtered, all };
+      })()`);
+      if (r.filtered !== 8) throw new Error('trai-cay cards=' + r.filtered);
+      if (r.all !== 101) throw new Error('all cards=' + r.all);
+      return `trai-cay=${r.filtered}, all=${r.all}`;
+    });
+
+    await test('topic-url-filter', async () => {
+      await navigate(BASE + '/?topic=trai-cay');
+      const r = await evalJS(`({
+        cards: document.querySelectorAll('.page-card').length,
+        active: document.querySelector('.chip.active') ? document.querySelector('.chip.active').dataset.topic : null,
+      })`);
+      if (r.cards !== 8) throw new Error('cards=' + r.cards);
+      if (r.active !== 'trai-cay') throw new Error('active=' + r.active);
+      return `cards=${r.cards}, active=${r.active}`;
+    });
+
+    await test('open-page', async () => {
+      await evalJS(`document.querySelector('.page-card').click()`);
+      await waitFor(() => evalJS(`!document.getElementById('colorView').hidden && document.getElementById('canvasLoading').hidden && document.getElementById('colorCanvas').width > 0`));
+      const r = await evalJS(`({
+        title: document.getElementById('pageTitle').textContent,
+        canvasW: document.getElementById('colorCanvas').width,
+        canvasH: document.getElementById('colorCanvas').height,
+        refLoaded: document.getElementById('refImg').complete && document.getElementById('refImg').naturalWidth > 0,
+        galleryHidden: document.getElementById('galleryView').hidden,
+      })`);
+      if (!r.title) throw new Error('empty title');
+      if (!r.refLoaded) throw new Error('ref image not loaded');
+      if (!r.galleryHidden) throw new Error('gallery still visible');
+      return `${r.title} (${r.canvasW}x${r.canvasH})`;
+    });
+
+    await test('save-blob', async () => {
+      const r = await evalJS(`(async () => {
+        const c = document.getElementById('colorCanvas');
+        return await new Promise((res) => c.toBlob((b) => res({ size: b ? b.size : 0, type: b ? b.type : '' }), 'image/png'));
+      })()`);
+      if (!r.size) throw new Error('empty blob');
+      return `${r.type} ${r.size} bytes`;
+    });
+
+    await test('flood-fill-undo-reset', async () => {
+      const r = await evalJS(`(async () => {
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const findWhite = () => {
+          const d = ctx.getImageData(0, 0, w, h).data;
+          for (let y = Math.floor(h * 0.2); y < h * 0.8; y += 5) {
+            for (let x = Math.floor(w * 0.2); x < w * 0.8; x += 5) {
+              const p = (y * w + x) * 4;
+              if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240) return { x, y };
+            }
+          }
+          return null;
+        };
+        const pt = findWhite();
+        if (!pt) return { error: 'no white pixel' };
+        const rect = c.getBoundingClientRect();
+        const cx = rect.left + (pt.x + 0.5) * rect.width / w;
+        const cy = rect.top + (pt.y + 0.5) * rect.height / h;
+        const ev = new PointerEvent('pointerdown', { clientX: cx, clientY: cy, pointerId: 1, bubbles: true, cancelable: true });
+        c.dispatchEvent(ev);
+        const afterFill = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        document.getElementById('btnUndo').click();
+        const afterUndo = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: cx, clientY: cy, pointerId: 1, bubbles: true, cancelable: true }));
+        document.getElementById('btnReset').click();
+        const afterReset = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        return { pt, afterFill, afterUndo, afterReset };
+      })()`);
+      if (r.error) throw new Error(r.error);
+      const filled = r.afterFill[0] > 200 && r.afterFill[1] < 120 && r.afterFill[2] < 120;
+      const undone = r.afterUndo[0] > 240 && r.afterUndo[1] > 240 && r.afterUndo[2] > 240;
+      const reset = r.afterReset[0] > 240 && r.afterReset[1] > 240 && r.afterReset[2] > 240;
+      if (!filled) throw new Error('fill failed ' + JSON.stringify(r.afterFill));
+      if (!undone) throw new Error('undo failed ' + JSON.stringify(r.afterUndo));
+      if (!reset) throw new Error('reset failed ' + JSON.stringify(r.afterReset));
+      return `fill/undo/reset OK at (${r.pt.x},${r.pt.y})`;
+    });
+
+    await test('palette-and-fill', async () => {
+      const r = await evalJS(`(async () => {
+        const sw = Array.from(document.querySelectorAll('.swatch')).find(b => b.title === 'Xanh dương');
+        sw.click();
+        const name = document.getElementById('currentColorName').textContent;
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        let pt = null;
+        const d = ctx.getImageData(0, 0, w, h).data;
+        for (let y = Math.floor(h * 0.2); y < h * 0.8 && !pt; y += 5) {
+          for (let x = Math.floor(w * 0.2); x < w * 0.8; x += 5) {
+            const p = (y * w + x) * 4;
+            if (d[p] > 240 && d[p + 1] > 240 && d[p + 2] > 240) { pt = { x, y }; break; }
+          }
+        }
+        if (!pt) return { error: 'no white pixel' };
+        const rect = c.getBoundingClientRect();
+        const cx = rect.left + (pt.x + 0.5) * rect.width / w;
+        const cy = rect.top + (pt.y + 0.5) * rect.height / h;
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: cx, clientY: cy, pointerId: 1, bubbles: true, cancelable: true }));
+        const px = Array.from(ctx.getImageData(pt.x, pt.y, 1, 1).data);
+        return { name, px };
+      })()`);
+      if (r.error) throw new Error(r.error);
+      if (r.name !== 'Xanh dương') throw new Error('color name=' + r.name);
+      if (!(r.px[2] > 180 && r.px[0] < 120)) throw new Error('blue fill failed ' + JSON.stringify(r.px));
+      return `color=${r.name}, pixel=${r.px.slice(0, 3).join(',')}`;
+    });
+
+    await test('brush-and-undo', async () => {
+      const r = await evalJS(`(async () => {
+        document.getElementById('btnBrush').click();
+        const c = document.getElementById('colorCanvas');
+        const ctx = c.getContext('2d');
+        const w = c.width, h = c.height;
+        const rect = c.getBoundingClientRect();
+        const toClient = (x, y) => ({ x: rect.left + (x + 0.5) * rect.width / w, y: rect.top + (y + 0.5) * rect.height / h });
+        const a = toClient(Math.floor(w * 0.5), Math.floor(h * 0.5));
+        const b = toClient(Math.floor(w * 0.5) + 40, Math.floor(h * 0.5) + 20);
+        const before = Array.from(ctx.getImageData(Math.floor(w * 0.5), Math.floor(h * 0.5), 1, 1).data);
+        c.dispatchEvent(new PointerEvent('pointerdown', { clientX: a.x, clientY: a.y, pointerId: 2, bubbles: true, cancelable: true }));
+        c.dispatchEvent(new PointerEvent('pointermove', { clientX: b.x, clientY: b.y, pointerId: 2, bubbles: true, cancelable: true }));
+        c.dispatchEvent(new PointerEvent('pointerup', { clientX: b.x, clientY: b.y, pointerId: 2, bubbles: true, cancelable: true }));
+        const after = Array.from(ctx.getImageData(Math.floor(w * 0.5), Math.floor(h * 0.5), 1, 1).data);
+        document.getElementById('btnUndo').click();
+        const undone = Array.from(ctx.getImageData(Math.floor(w * 0.5), Math.floor(h * 0.5), 1, 1).data);
+        document.getElementById('btnFill').click();
+        return { before, after, undone };
+      })()`);
+      const changed = JSON.stringify(r.before) !== JSON.stringify(r.after);
+      const restored = JSON.stringify(r.before) === JSON.stringify(r.undone);
+      if (!changed) throw new Error('brush did not change pixel');
+      if (!restored) throw new Error('brush undo failed');
+      return 'brush draw + undo OK';
+    });
+
+    await test('reference-modal', async () => {
+      const r = await evalJS(`(() => {
+        document.getElementById('refOverlay').click();
+        const open = !document.getElementById('refModal').hidden;
+        document.querySelector('#refModal .modal-close').click();
+        const closed = document.getElementById('refModal').hidden;
+        return { open, closed };
+      })()`);
+      if (!r.open) throw new Error('modal did not open');
+      if (!r.closed) throw new Error('modal did not close');
+      return 'open/close OK';
+    });
+
+    await test('reference-modal-image', async () => {
+      const r = await evalJS(`(async () => {
+        document.getElementById('refOverlay').click();
+        const open = !document.getElementById('refModal').hidden;
+        const img = document.getElementById('refModalImg');
+        await new Promise((res) => { if (img.complete) res(); else { img.onload = res; img.onerror = res; } });
+        const loaded = img.complete && img.naturalWidth > 0;
+        document.querySelector('#refModal .modal-close').click();
+        return { open, loaded };
+      })()`);
+      if (!r.open) throw new Error('overlay did not open modal');
+      if (!r.loaded) throw new Error('modal image not loaded');
+      return 'overlay + modal image OK';
+    });
+
+    await test('prev-next-navigation', async () => {
+      const r = await evalJS(`(async () => {
+        const t1 = document.getElementById('pageTitle').textContent;
+        document.getElementById('btnNext').click();
+        await new Promise(r => setTimeout(r, 500));
+        const t2 = document.getElementById('pageTitle').textContent;
+        document.getElementById('btnPrev').click();
+        await new Promise(r => setTimeout(r, 500));
+        const t3 = document.getElementById('pageTitle').textContent;
+        return { t1, t2, t3 };
+      })()`);
+      if (r.t1 === r.t2) throw new Error('next did not change page');
+      if (r.t1 !== r.t3) throw new Error('prev did not return');
+      return `${r.t1} -> ${r.t2} -> ${r.t3}`;
+    });
+
+    await test('save-progress', async () => {
+      const before = await evalJS(`Number(document.getElementById('doneCount').textContent)`);
+      await evalJS(`document.getElementById('btnSave').click()`);
+      await sleep(800);
+      const r = await evalJS(`({
+        done: Number(document.getElementById('doneCount').textContent),
+        stored: JSON.parse(localStorage.getItem('app-to-mau-done-v1') || '[]').length,
+        cardDone: document.querySelectorAll('.page-card.done').length,
+      })`);
+      if (r.done !== before + 1) throw new Error('done count ' + before + ' -> ' + r.done);
+      if (r.stored < 1) throw new Error('localStorage not updated');
+      return `done ${before} -> ${r.done}, stored=${r.stored}`;
+    });
+
+    await test('progress-persist', async () => {
+      await navigate(BASE + '/');
+      const r = await evalJS(`({
+        done: Number(document.getElementById('doneCount').textContent),
+        cardsDone: document.querySelectorAll('.page-card.done').length,
+      })`);
+      if (r.done < 1) throw new Error('done count not persisted: ' + r.done);
+      if (r.cardsDone < 1) throw new Error('done card not marked');
+      return `done=${r.done}, cardsDone=${r.cardsDone}`;
+    });
+
+    await test('sound-toggle', async () => {
+      const r = await evalJS(`(() => {
+        const b = document.getElementById('btnSound');
+        const before = b.textContent;
+        b.click();
+        const after = b.textContent;
+        const stored = localStorage.getItem('app-to-mau-sound-v1');
+        b.click();
+        return { before, after, stored };
+      })()`);
+      if (r.before === r.after) throw new Error('icon did not change');
+      if (r.stored === null) throw new Error('sound setting not stored');
+      return `${r.before} -> ${r.after}`;
+    });
+
+    await test('non-square-page', async () => {
+      await navigate(BASE + '/?page=opc-8319');
+      await waitFor(() => evalJS(`!document.getElementById('colorView').hidden && document.getElementById('canvasLoading').hidden && document.getElementById('colorCanvas').width > 0`));
+      const r = await evalJS(`(() => {
+        const c = document.getElementById('colorCanvas');
+        const wrap = document.getElementById('canvasWrap');
+        const wr = wrap.getBoundingClientRect();
+        return { w: c.width, h: c.height, wrapW: Math.round(wr.width), wrapH: Math.round(wr.height), overflow: document.documentElement.scrollWidth - window.innerWidth };
+      })()`);
+      if (Math.abs(r.w / r.h - 314 / 800) > 0.02) throw new Error('canvas aspect ' + r.w + 'x' + r.h);
+      if (Math.abs(r.wrapW / r.wrapH - 314 / 800) > 0.05) throw new Error('wrap aspect ' + r.wrapW + 'x' + r.wrapH);
+      if (r.overflow > 1) throw new Error('horizontal overflow ' + r.overflow);
+      return `${r.w}x${r.h}, wrap=${r.wrapW}x${r.wrapH}`;
+    });
+
+    await test('mobile-layout', async () => {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+      await navigate(BASE + '/');
+      const gallery = await evalJS(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+      if (gallery.sw > gallery.iw + 1) throw new Error('gallery overflow ' + gallery.sw + ' > ' + gallery.iw);
+      await evalJS(`document.querySelector('.page-card').click()`);
+      await waitFor(() => evalJS(`!document.getElementById('colorView').hidden && document.getElementById('canvasLoading').hidden && document.getElementById('colorCanvas').width > 0`));
+      const color = await evalJS(`({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })`);
+      if (color.sw > color.iw + 1) throw new Error('color overflow ' + color.sw + ' > ' + color.iw);
+      await cdp.send('Emulation.clearDeviceMetricsOverride');
+      return `gallery ${gallery.sw}/${gallery.iw}, color ${color.sw}/${color.iw}`;
+    });
+
+    await test('no-console-errors', async () => {
+      if (consoleErrors.length) throw new Error(consoleErrors.slice(0, 3).join(' | '));
+      return '0 errors';
+    });
+
+    // screenshots for evidence
+    await navigate(BASE + '/');
+    await screenshot('gallery-desktop.png');
+    await evalJS(`document.querySelector('.page-card').click()`);
+    await waitFor(() => evalJS(`!document.getElementById('colorView').hidden && document.getElementById('canvasLoading').hidden && document.getElementById('colorCanvas').width > 0`));
+    await screenshot('color-desktop.png');
+  } finally {
+    try { cdp && cdp.close(); } catch (e) { /* ignore */ }
+    try { edge.kill(); } catch (e) { /* ignore */ }
+    try { server.kill(); } catch (e) { /* ignore */ }
+    try { fs.rmSync(profile, { recursive: true, force: true }); } catch (e) { /* ignore */ }
+  }
+
+  const failed = results.filter((r) => !r.ok);
+  console.log(`\n=== ${results.length - failed.length}/${results.length} passed ===`);
+  if (failed.length) {
+    console.log('FAILED:', failed.map((f) => f.name).join(', '));
+    process.exitCode = 1;
+  }
+}
+
+main().catch((e) => {
+  console.error('E2E harness error:', e);
+  process.exitCode = 1;
+});
