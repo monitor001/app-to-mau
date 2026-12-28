@@ -389,7 +389,7 @@ button { font-family: inherit; }
   z-index: 1;
   pointer-events: none;
   display: block;
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px rgba(0,0,0,0.35));
 }
 .brush-circle {
   position: absolute;
@@ -397,10 +397,23 @@ button { font-family: inherit; }
   pointer-events: none;
   border-radius: 50%;
   border: 2px solid #fff;
-  box-shadow: 0 0 0 1.5px rgba(0,0,0,0.55);
-  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 2px #222, 0 0 0 4px rgba(255,255,255,0.55);
+  background: rgba(255,255,255,0.18);
   box-sizing: border-box;
 }
+.fill-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.fill-bucket {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.35));
+}
+#colorCanvas { cursor: none; }
 #colorCanvas.brush-mode { cursor: none; }
 .canvas-loading {
   position: absolute;

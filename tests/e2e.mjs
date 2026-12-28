@@ -453,6 +453,7 @@ async function main() {
           handH: hr.height,
           penColor,
           brushMode: c.classList.contains('brush-mode'),
+          cursorStyle: getComputedStyle(c).cursor,
         };
       })()`);
       await screenshot('brush-cursor.png');
@@ -462,8 +463,39 @@ async function main() {
       }
       if (!(r.handW > 0 && r.handH > 0)) throw new Error('hand not visible');
       if (!r.brushMode) throw new Error('brush-mode class missing');
+      if (r.cursorStyle !== 'none') throw new Error('native cursor still visible: ' + r.cursorStyle);
       if (!r.penColor) throw new Error('pen color not set');
       return `circle ${r.circleW.toFixed(1)}px (expected ${r.expected.toFixed(1)}), hand ${r.handW.toFixed(0)}px, pen ${r.penColor}`;
+    });
+
+    await test('fill-cursor-bucket', async () => {
+      const r = await evalJS(`(async () => {
+        document.getElementById('btnFill').click();
+        const c = document.getElementById('colorCanvas');
+        const rect = c.getBoundingClientRect();
+        const x = rect.left + rect.width * 0.5;
+        const y = rect.top + rect.height * 0.5;
+        c.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerId: 5, bubbles: true, cancelable: true }));
+        const fillCursor = document.getElementById('fillCursor');
+        const bucket = document.getElementById('fillBucket');
+        const brushCursor = document.getElementById('brushCursor');
+        const br = bucket.getBoundingClientRect();
+        return {
+          fillHidden: fillCursor.hidden,
+          brushHidden: brushCursor.hidden,
+          bucketW: br.width,
+          bucketH: br.height,
+          cursorStyle: getComputedStyle(c).cursor,
+          fillColor: getComputedStyle(fillCursor).getPropertyValue('--fill-color').trim(),
+        };
+      })()`);
+      await screenshot('fill-cursor.png');
+      if (r.fillHidden) throw new Error('fill cursor hidden');
+      if (!r.brushHidden) throw new Error('brush cursor still visible in fill mode');
+      if (!(r.bucketW > 0 && r.bucketH > 0)) throw new Error('bucket not visible');
+      if (r.cursorStyle !== 'none') throw new Error('native cursor still visible: ' + r.cursorStyle);
+      if (!r.fillColor) throw new Error('fill color not set');
+      return `bucket ${r.bucketW.toFixed(0)}px, native cursor=${r.cursorStyle}, fill=${r.fillColor}`;
     });
 
     await test('reference-modal', async () => {
