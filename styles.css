@@ -378,6 +378,30 @@ button { font-family: inherit; }
   pointer-events: none;
   background: transparent;
 }
+.brush-cursor {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.brush-hand {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+}
+.brush-circle {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px rgba(0,0,0,0.55);
+  background: rgba(255,255,255,0.12);
+  box-sizing: border-box;
+}
+#colorCanvas.brush-mode { cursor: none; }
 .canvas-loading {
   position: absolute;
   inset: 0;

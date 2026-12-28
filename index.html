@@ -74,6 +74,19 @@
               <div class="canvas-wrap" id="canvasWrap">
                 <canvas id="colorCanvas" width="1024" height="1024" aria-label="Tranh tô màu"></canvas>
                 <canvas id="lineCanvas" width="1024" height="1024" aria-hidden="true"></canvas>
+                <div id="brushCursor" class="brush-cursor" hidden aria-hidden="true">
+                  <svg id="brushHand" class="brush-hand" viewBox="0 0 64 64">
+                    <g transform="rotate(45 32 32)" stroke="#333" stroke-width="2" stroke-linejoin="round">
+                      <polygon points="6,32 14,27 14,37" fill="#333"/>
+                      <rect x="14" y="27" width="32" height="10" rx="2" fill="var(--pen-color, #FF4D4D)"/>
+                      <rect x="46" y="27" width="6" height="10" rx="2" fill="#F2C14E"/>
+                    </g>
+                    <path d="M30 34 Q36 28 44 32 L56 44 Q62 50 58 58 Q52 64 44 60 L32 50 Q26 44 30 34 Z" fill="#FFD1A6" stroke="#8B5A2B" stroke-width="2"/>
+                    <path d="M34 36 Q40 32 44 38" fill="none" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M38 42 Q44 38 48 44" fill="none" stroke="#8B5A2B" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div id="brushCircle" class="brush-circle"></div>
+                </div>
                 <div id="canvasLoading" class="canvas-loading">Đang mở tranh...</div>
               </div>
             </div>

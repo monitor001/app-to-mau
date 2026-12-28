@@ -428,6 +428,44 @@ async function main() {
       return `line alpha=${r.lineAlpha}, brush under line OK`;
     });
 
+    await test('brush-cursor-size-and-hand', async () => {
+      const r = await evalJS(`(async () => {
+        document.getElementById('btnBrush').click();
+        const c = document.getElementById('colorCanvas');
+        const rect = c.getBoundingClientRect();
+        const x = rect.left + rect.width * 0.5;
+        const y = rect.top + rect.height * 0.5;
+        c.dispatchEvent(new PointerEvent('pointermove', { clientX: x, clientY: y, pointerId: 4, bubbles: true, cancelable: true }));
+        const cursor = document.getElementById('brushCursor');
+        const circle = document.getElementById('brushCircle');
+        const hand = document.getElementById('brushHand');
+        const cr = circle.getBoundingClientRect();
+        const hr = hand.getBoundingClientRect();
+        const scale = rect.width / c.width;
+        const expected = Number(document.getElementById('brushSize').value) * scale;
+        const penColor = getComputedStyle(cursor).getPropertyValue('--pen-color').trim();
+        return {
+          hidden: cursor.hidden,
+          circleW: cr.width,
+          circleH: cr.height,
+          expected,
+          handW: hr.width,
+          handH: hr.height,
+          penColor,
+          brushMode: c.classList.contains('brush-mode'),
+        };
+      })()`);
+      await screenshot('brush-cursor.png');
+      if (r.hidden) throw new Error('brush cursor hidden');
+      if (Math.abs(r.circleW - r.expected) > 2 || Math.abs(r.circleH - r.expected) > 2) {
+        throw new Error('circle size ' + r.circleW + 'x' + r.circleH + ' expected ' + r.expected);
+      }
+      if (!(r.handW > 0 && r.handH > 0)) throw new Error('hand not visible');
+      if (!r.brushMode) throw new Error('brush-mode class missing');
+      if (!r.penColor) throw new Error('pen color not set');
+      return `circle ${r.circleW.toFixed(1)}px (expected ${r.expected.toFixed(1)}), hand ${r.handW.toFixed(0)}px, pen ${r.penColor}`;
+    });
+
     await test('reference-modal', async () => {
       const r = await evalJS(`(() => {
         document.getElementById('refOverlay').click();

@@ -36,6 +36,9 @@
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const lineCanvas = $('lineCanvas');
   const lineCtx = lineCanvas.getContext('2d', { willReadFrequently: true });
+  const brushCursor = $('brushCursor');
+  const brushHand = $('brushHand');
+  const brushCircle = $('brushCircle');
   const canvasWrap = $('canvasWrap');
   const canvasArea = $('canvasArea');
   const playArea = $('playArea');
@@ -69,6 +72,7 @@
     currentIndex: -1,
     bwImg: null,
     lineMask: null,
+    pointer: null,
     tool: 'fill',
     color: PALETTE[0].hex,
     brushSize: 18,
@@ -222,6 +226,7 @@
     state.currentIndex = state.filtered.findIndex((p) => p.id === page.id);
     state.undo = [];
     drawing = false;
+    hideBrushCursor();
     galleryView.hidden = true;
     colorView.hidden = false;
     pageTitle.textContent = page.title;
@@ -290,6 +295,7 @@
     state.current = null;
     state.bwImg = null;
     state.undo = [];
+    hideBrushCursor();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -301,6 +307,43 @@
     x = Math.max(0, Math.min(canvas.width - 1, x));
     y = Math.max(0, Math.min(canvas.height - 1, y));
     return { x, y };
+  }
+
+  function updateBrushCursorAt(x, y) {
+    if (!state.bwImg) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const scale = rect.width / canvas.width;
+    const d = Math.max(4, state.brushSize * scale);
+    const handSize = Math.max(56, Math.min(96, rect.width * 0.12));
+    const tipOffset = (13.6 / 64) * handSize;
+    brushCircle.style.width = d + 'px';
+    brushCircle.style.height = d + 'px';
+    brushCircle.style.left = (x - d / 2) + 'px';
+    brushCircle.style.top = (y - d / 2) + 'px';
+    brushHand.style.width = handSize + 'px';
+    brushHand.style.height = handSize + 'px';
+    brushHand.style.left = (x - tipOffset) + 'px';
+    brushHand.style.top = (y - tipOffset) + 'px';
+    brushCursor.hidden = false;
+  }
+
+  function updateBrushCursor(ev) {
+    if (state.tool !== 'brush' || !state.bwImg) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = ev.clientX - rect.left;
+    const y = ev.clientY - rect.top;
+    if (x < 0 || y < 0 || x > rect.width || y > rect.height) {
+      hideBrushCursor();
+      return;
+    }
+    state.pointer = { x, y };
+    updateBrushCursorAt(x, y);
+  }
+
+  function hideBrushCursor() {
+    brushCursor.hidden = true;
+    state.pointer = null;
   }
 
   function pushUndo() {
@@ -439,6 +482,8 @@
     btnFill.setAttribute('aria-pressed', tool === 'fill' ? 'true' : 'false');
     btnBrush.setAttribute('aria-pressed', tool === 'brush' ? 'true' : 'false');
     brushSizeWrap.hidden = tool !== 'brush';
+    canvas.classList.toggle('brush-mode', tool === 'brush');
+    if (tool !== 'brush') hideBrushCursor();
   }
 
   function renderPalette() {
@@ -454,6 +499,7 @@
         state.color = c.hex;
         currentColorDot.style.background = c.hex;
         currentColorName.textContent = c.name;
+        brushCursor.style.setProperty('--pen-color', c.hex);
         renderPalette();
         playTone(700, 0.05);
       });
@@ -603,7 +649,10 @@
     btnNext.addEventListener('click', goNext);
     btnFill.addEventListener('click', () => setTool('fill'));
     btnBrush.addEventListener('click', () => setTool('brush'));
-    brushSize.addEventListener('input', (e) => { state.brushSize = Number(e.target.value); });
+    brushSize.addEventListener('input', (e) => {
+      state.brushSize = Number(e.target.value);
+      if (state.tool === 'brush' && state.pointer) updateBrushCursorAt(state.pointer.x, state.pointer.y);
+    });
     $('btnUndo').addEventListener('click', undo);
     $('btnReset').addEventListener('click', resetCanvas);
     $('btnSave').addEventListener('click', saveCanvas);
@@ -611,8 +660,8 @@
     $('btnPrintColor').addEventListener('click', () => { closeModal(); printCurrent('color'); });
     $('btnPrintBw').addEventListener('click', () => { closeModal(); printCurrent('bw'); });
     $('refOverlay').addEventListener('click', openRefModal);
-    window.addEventListener('resize', fitCanvas);
-    window.addEventListener('orientationchange', () => setTimeout(fitCanvas, 200));
+    window.addEventListener('resize', () => { hideBrushCursor(); fitCanvas(); });
+    window.addEventListener('orientationchange', () => setTimeout(() => { hideBrushCursor(); fitCanvas(); }, 200));
     btnSound.addEventListener('click', () => {
       state.sound = !state.sound;
       try { localStorage.setItem(STORAGE_SOUND, state.sound ? '1' : '0'); } catch (e) { /* ignore */ }
@@ -644,6 +693,7 @@
     canvas.addEventListener('pointerdown', (ev) => {
       if (!state.current) return;
       ev.preventDefault();
+      if (state.tool === 'brush') updateBrushCursor(ev);
       if (state.tool === 'fill') {
         const p = canvasPoint(ev);
         const pushed = pushUndo();
@@ -658,10 +708,25 @@
       }
     });
     canvas.addEventListener('pointermove', (ev) => {
-      if (state.tool === 'brush') moveStroke(ev);
+      if (state.tool === 'brush') {
+        updateBrushCursor(ev);
+        moveStroke(ev);
+      }
     });
-    canvas.addEventListener('pointerup', endStroke);
-    canvas.addEventListener('pointercancel', endStroke);
+    canvas.addEventListener('pointerup', (ev) => {
+      endStroke(ev);
+      if (ev.pointerType === 'touch') hideBrushCursor();
+    });
+    canvas.addEventListener('pointercancel', (ev) => {
+      endStroke(ev);
+      hideBrushCursor();
+    });
+    canvas.addEventListener('pointerenter', (ev) => {
+      if (state.tool === 'brush') updateBrushCursor(ev);
+    });
+    canvas.addEventListener('pointerleave', () => {
+      hideBrushCursor();
+    });
   }
 
   /* ---------- init ---------- */
@@ -679,6 +744,7 @@
     setTool('fill');
     currentColorDot.style.background = state.color;
     currentColorName.textContent = PALETTE[0].name;
+    brushCursor.style.setProperty('--pen-color', state.color);
     bindEvents();
 
     const params = new URLSearchParams(location.search);
